@@ -1,0 +1,7 @@
+interface:
+  display_name: "猎人分镜提示词"
+  short_description: "面向长时长多镜头音画同步 AI 视频的高密度逐秒分镜提示词创作与结构校验技能。"
+  default_prompt: "使用 $hunter-storyboard 为我创作一套 45 秒高密度逐秒 AI 视频分镜提示词，明确全局设定、逐秒镜头、音画踩点与成片质检盯屏点，并用内置脚本校验时间轴与节奏。"
+
+policy:
+  allow_implicit_invocation: true
