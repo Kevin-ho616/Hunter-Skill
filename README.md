@@ -36,6 +36,8 @@ npx -y skills@latest add Kevin-ho616/Hunter-Skill --skill hunter-font-design -g 
 
 按交付格式准备 InDesign、Illustrator 或相应 PDF／矢量排版工具；需要生成视觉素材时，还需可用的 GPT Image 工具。具体制作和验收要求见 Skill 原文。
 
+代表页试排与终稿验收可查阅 [12 条排版规则与 8 条专业校样方法](product-manual-layout/references/typography-and-layout-rules.md)。使用原生编辑软件时，可对照 [InDesign 排版技巧与 Illustrator 复用](product-manual-layout/references/indesign-layout-and-illustrator-transfer.md)检查父版、样式和表格。
+
 ### 品牌 VI 手册
 
 需要已定稿 Logo、品牌简报及可用的 Presentations Skill；需要生成场景或 Mockup 时，还需 imagegen Skill 和图像工具。默认交付本地 16:9 PPTX，具体要求见 Skill 原文。
