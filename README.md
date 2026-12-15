@@ -34,6 +34,8 @@ npx -y skills@latest add Kevin-ho616/Hunter-Skill --skill hunter-font-design -g 
 
 ### 产品手册分层排版
 
+每次调用前先检查本目录在 GitHub 上的更新。有新版本时，先备份、合并并校验，再使用新版。离线时沿用本地版本，遇到合并冲突会保留原有修改并说明原因。
+
 按交付格式准备 InDesign、Illustrator 或相应 PDF／矢量排版工具；需要生成视觉素材时，还需可用的 GPT Image 工具。具体制作和验收要求见 Skill 原文。
 
 代表页试排与终稿验收可查阅 [12 条排版规则与 8 条专业校样方法](product-manual-layout/references/typography-and-layout-rules.md)。使用原生编辑软件时，可对照 [InDesign 排版技巧与 Illustrator 复用](product-manual-layout/references/indesign-layout-and-illustrator-transfer.md)检查父版、样式和表格。
