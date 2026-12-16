@@ -1,4 +1,0 @@
-interface:
-  display_name: "产品手册分层排版"
-  short_description: "结合 GPT Image 素材与矢量排版，按装订对页制作可编辑及可印刷的产品手册"
-  default_prompt: "请使用 $product-manual-layout，先读取我提供的飞书文档或现有材料，梳理全册标题层级与正文归属，输出不展开正文的结构树或框架草图；结构核对无误后，再按规格、装订和对页要求设计可编辑手册。"
