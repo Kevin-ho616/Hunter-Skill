@@ -96,3 +96,9 @@ node scripts/check_proof.cjs /path/to/new-proof
 使用 [requirements-specialties.txt](requirements-specialties.txt) 在独立 Python 3.12 环境准备 Fontmake、FontTools、HarfBuzz、PathOps、ttfautohint、FontBakery、OTS、FreeType 和 Verovio。按[专项参考](references/specialist-workflows.md)下载固定哈希的公开 OFL 字体及许可，构建可编辑 UFO/Designspace/Glyphs 样本，再运行塑形/家族/多轴/彩色/公式/排谱/子集/源依赖检查及真实浏览器渲染。字体二进制按需下载，不随 Skill 源包提交。
 
 交付用 [delivery-plan.example.json](assets/delivery-plan.example.json) 登记范围与证据，`package_project.py` 检查哈希、必需关卡和 ZIP；`retire_font_artifacts.py` 对已有授权内的旧字体/ZIP 先干跑、再可恢复搬移。来源许可和其他项目依赖必须保护。工具测试通过不代表人已经认可所有字形，也不代表所有系统、应用、语言和格式都已测试。
+
+## 自动更新
+
+安装时保留整个技能目录。支持运行脚本的客户端会按 `SKILL.md` 的要求，在每次调用前检查本技能的更新。需要 Python 3.9 或更高版本。公开仓库可以匿名检查，无需 GitHub 账号。
+
+已有旧版且目录里没有 `scripts/sync_github.py` 时，先备份本地修改，再安装一次新版。也可在新版的技能目录中手动运行 `python3 -B scripts/sync_github.py`。首次核对后会记录本地版本，后续仅同步本技能发生的变化。被替换的文件备份到 `~/.codex/skill-backups/<技能名>/`。断网或修改冲突时保留原版，下次调用再检查。更新脚本不上传本地文件。

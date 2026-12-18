@@ -72,3 +72,9 @@ python3 scripts/validate_storyboard.py my_storyboard.md --duration 45 --mode ref
 ## 开源协议
 
 基于 [MIT License](LICENSE) 开源。
+
+## 自动更新
+
+安装时保留整个技能目录。支持运行脚本的客户端会按 `SKILL.md` 的要求，在每次调用前检查本技能的更新。需要 Python 3.9 或更高版本。公开仓库可以匿名检查，无需 GitHub 账号。
+
+已有旧版且目录里没有 `scripts/sync_github.py` 时，先备份本地修改，再安装一次新版。也可在新版的技能目录中手动运行 `python3 -B scripts/sync_github.py`。首次核对后会记录本地版本，后续仅同步本技能发生的变化。被替换的文件备份到 `~/.codex/skill-backups/<技能名>/`。断网或修改冲突时保留原版，下次调用再检查。更新脚本不上传本地文件。

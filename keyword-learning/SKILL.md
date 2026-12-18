@@ -5,6 +5,16 @@ description: Use when the user wants to quickly enter, map, systematically learn
 
 # Keyword Learning
 
+## 每次调用前检查更新
+
+每次调用都先运行[随包更新脚本](scripts/sync_github.py)，同一会话再次调用也要检查。把 `SKILL_DIR` 设为本文件所在的真实目录。需要 Python 3.9 或更高版本。公开仓库无需登录。
+
+```sh
+python3 -B "${SKILL_DIR}/scripts/sync_github.py"
+```
+
+只检查本技能所在的 GitHub 目录。无更新时继续，有更新时自动拉取、校验、备份并写入。更新成功后立即重读新版 `SKILL.md` 和所需资源，再执行当前任务。重读不重复检查。网络或权限不足、版本不明、冲突或校验失败时保留原文件和版本记录，说明原因，完整的本地版本可继续使用，下次调用再查。拉取更新不上传本地文件，也不触发维护者的发布流程。
+
 ## Purpose
 
 关键词学习法把关键词视为知识节点，把关键词之间的关系视为连接，把学习过程视为一张持续更新的知识图谱。

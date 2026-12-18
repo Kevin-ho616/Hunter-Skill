@@ -21,6 +21,12 @@ npx -y skills@latest add Kevin-ho616/Hunter-Skill --skill hunter-font-design -g 
 - [歌词写作 · lyric-writing](lyric-writing/SKILL.md) 支持中文原创歌词创作、修改、评析和教学，覆盖段落结构、押韵与可唱性。
 - [关键词学习 · keyword-learning](keyword-learning/README.md) 用关键词图谱建立领域认知，通过练习和迁移测试检验理解。附带生成 Markdown 学习工作区的 Python 脚本。
 
+## 自动更新
+
+安装时保留整个技能目录。支持运行脚本的客户端会按 `SKILL.md` 的要求，在每次调用前检查本技能的更新。需要 Python 3.9 或更高版本。公开仓库可以匿名检查，无需 GitHub 账号。
+
+已有旧版且目录里没有 `scripts/sync_github.py` 时，先备份本地修改，再安装一次新版。也可在新版的技能目录中手动运行 `python3 -B scripts/sync_github.py`。首次核对后会记录本地版本，后续仅同步本技能发生的变化。被替换的文件备份到 `~/.codex/skill-backups/<技能名>/`。断网或修改冲突时保留原版，下次调用再检查。更新脚本不上传本地文件。
+
 ## 使用
 
 将仓库根目录下所需 Skill 的整个文件夹放入你的 Skill 加载目录，保留其中的附带文件和目录。
@@ -33,7 +39,7 @@ npx -y skills@latest add Kevin-ho616/Hunter-Skill --skill hunter-font-design -g 
 
 ### 产品手册分层排版
 
-`product-manual-layout` 已迁至 [LUSTER Skills](https://github.com/Kevin-ho616/LUSTER-Skills/tree/main/skills/product-manual-layout)。调用名保持不变，请从新仓库安装和更新。
+`product-manual-layout` 已更名为 [hunter-product-manual-layout](https://github.com/Kevin-ho616/LUSTER-Skills/tree/main/hunter-product-manual-layout)。请从新目录安装一次，之后每次调用会检查更新。
 
 ### 品牌 VI 手册
 
