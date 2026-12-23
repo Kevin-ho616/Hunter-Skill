@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif"
+  data-pptx-master="panda_cover_master" data-pptx-master-name="Panda Cover"
+  data-pptx-layout="closing" data-pptx-layout-name="熊猫系统 · 结束页">
+  <rect id="panda-cover-bg-fill" x="0" y="0" width="1280" height="720" fill="#F6FBF8"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <image id="panda-cover-hero" x="0" y="0" width="1280" height="720"
+    href="../images/cover_bg.png" preserveAspectRatio="xMidYMid slice"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <image id="panda-cover-logo" x="1120" y="34" width="125.125" height="35"
+    href="../images/logo_cover.png" preserveAspectRatio="xMaxYMid meet"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+
+  <rect id="closing-accent-rule" x="81" y="334" width="120" height="5" fill="#00C560"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+
+  <g id="closing-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="81 226 600 84">
+    <text id="closing-title-carrier" data-pptx-carrier="true"
+      x="81" y="286" fill="#1A1A1A" font-size="44" font-weight="700">{{THANK_YOU}}</text>
+  </g>
+  <g id="closing-subtitle-slot" data-pptx-placeholder="subtitle" data-pptx-idx="1"
+    data-pptx-bounds="81 362 580 56">
+    <text id="closing-subtitle-carrier" data-pptx-carrier="true"
+      x="81" y="396" fill="#24292E" font-size="22">{{ENDING_SUBTITLE}}</text>
+  </g>
+  <g id="closing-contact-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="81 452 580 88">
+    <text id="closing-contact-carrier" data-pptx-carrier="true"
+      x="81" y="486" fill="#5E5E66" font-size="18">{{CONTACT_INFO}}</text>
+  </g>
+</svg>

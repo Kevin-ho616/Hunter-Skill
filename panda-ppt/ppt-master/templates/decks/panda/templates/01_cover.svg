@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif"
+  data-pptx-master="panda_cover_master" data-pptx-master-name="Panda Cover"
+  data-pptx-layout="cover" data-pptx-layout-name="熊猫系统 · 封面">
+  <rect id="panda-cover-bg-fill" x="0" y="0" width="1280" height="720" fill="#F6FBF8"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <image id="panda-cover-hero" x="0" y="0" width="1280" height="720"
+    href="../images/cover_bg.png" preserveAspectRatio="xMidYMid slice"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <image id="panda-cover-logo" x="1120" y="34" width="125.125" height="35"
+    href="../images/logo_cover.png" preserveAspectRatio="xMaxYMid meet"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+
+  <g id="cover-title-slot" data-pptx-placeholder="title"
+    data-pptx-bounds="81 181 660 156">
+    <text id="cover-title-carrier" data-pptx-carrier="true"
+      x="81" y="242" fill="#1A1A1A" font-size="64" font-weight="700">{{TITLE}}</text>
+  </g>
+  <g id="cover-subtitle-slot" data-pptx-placeholder="subtitle" data-pptx-idx="1"
+    data-pptx-bounds="82 356 640 64">
+    <text id="cover-subtitle-carrier" data-pptx-carrier="true"
+      x="82" y="392" fill="#24292E" font-size="32">{{SUBTITLE}}</text>
+  </g>
+  <g id="cover-author-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="82 478 580 48">
+    <text id="cover-author-carrier" data-pptx-carrier="true"
+      x="82" y="510" fill="#24292E" font-size="26.67">{{AUTHOR}}</text>
+  </g>
+  <g id="cover-date-slot" data-pptx-placeholder="date" data-pptx-idx="3"
+    data-pptx-bounds="82 532 420 40">
+    <text id="cover-date-carrier" data-pptx-carrier="true"
+      x="82" y="560" fill="#5E5E66" font-family="Arial, Microsoft YaHei, sans-serif"
+      font-size="26.67">{{DATE}}</text>
+  </g>
+</svg>

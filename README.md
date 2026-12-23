@@ -14,6 +14,7 @@ npx -y skills@latest add Kevin-ho616/Hunter-Skill --skill hunter-font-design -g 
 
 ## 已收录
 
+- [Panda PPT · 小熊美家演示文稿](panda-ppt/README.md)：面向北京小熊美家科技有限公司（熊猫系统）的原生可编辑 PowerPoint 技能，内置竹青绿浅色 VI 母版、63 页可视化版式索引、十类 120 种原生主图、2.5D/3D 逻辑架构图引擎及微软雅黑真机度量终检门禁。
 - [猎人字体设计 · Hunter Font Design](hunter-font-design/README.md)：确认需求与风格后，先出 A/B/C 参考图选样，再做设计规则、网格控制字、全字符光学审校、工程验收、字体封装、离线试排与技术字样册；宣传海报按需制作。
 - [猎人分镜提示词 · Hunter Storyboard](hunter-storyboard/README.md)：面向长时长多镜头音画同步 AI 视频（15s–60s）的高密度逐秒分镜提示词技能，支持多模态 `@` 参考锁定与纯文生零参考双模式，覆盖 8 大题材剧本库、4 套 45 秒标杆示例，并内置零依赖 Python 时间轴与语速校验脚本。
 - [喵掌勺 · miao-zhang-shao](miao-zhang-shao/SKILL.md)：黑白英短猫美食喜剧，从菜品策划、LibTV 视频制作到品牌封面。
@@ -52,3 +53,7 @@ npx -y skills@latest add Kevin-ho616/Hunter-Skill --skill hunter-font-design -g 
 ### 猎人分镜提示词
 
 可通过 `npx -y skills@latest add Kevin-ho616/Hunter-Skill --skill hunter-storyboard -g -y` 一键全局安装，或完整复制 `hunter-storyboard/` 目录后调用 `$hunter-storyboard`。内置 `scripts/validate_storyboard.py` 仅依赖 Python 3 标准库，可直接对逐秒分镜的时间轴连续性、镜数、`@` 参考标签一致性与台词语速执行自动化校验。详细用法与 MIT 许可范围见该目录的 [README](hunter-storyboard/README.md)。
+
+### Panda PPT · 小熊美家演示文稿
+
+可通过 `npx -y skills@latest add Kevin-ho616/Hunter-Skill --skill panda-ppt -g -y` 一键全局安装，或完整复制 `panda-ppt/` 目录后调用 `$panda-ppt`。内置 `scripts/layout_audit.py` 微软雅黑真机度量质检门禁与 `ppt-master` 原生编辑及逻辑架构图引擎，新建或美化演示稿均执行“初稿 → 质检主动调优 → 终稿”闭环。依赖配置与样册说明见 [Panda PPT README](panda-ppt/README.md)。
