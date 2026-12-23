@@ -1,4 +1,4 @@
-# Panda PPT 原生逻辑与系统架构图增强指南
+# Hunter Panda PPT 原生逻辑与系统架构图增强指南
 
 本模块将高阶商业演示的 **100% 原生可编辑 OOXML 逻辑与架构雕塑能力**（`scripts/ppt_diagram_kit.py`、`scripts/design_engine.py` 与 `references/logic-diagrams/` 六册构图方法库）深度整合进北京小熊美家科技有限公司（熊猫系统）VI 体系，用于显著提升业务闭环图、分层云架构图、OpenAPI 数据流转图、双飞轮耦合图、战略价值屋与转型桥页面的视觉质感。
 
@@ -7,13 +7,13 @@
 ## 一、核心原则：内容与造型五五开 + 小熊美家浅色品牌约束
 
 1. **零栅格化贴图**：所有逻辑与架构关系（分层底座、2.5D 等轴切面、发光核心中枢、平滑贝塞尔流向带、回流轨道、细线反套娃分组）均使用原生 PowerPoint 形状、路径（`<a:custGeom>`）、渐变描边与原生文字生成，支持在 PowerPoint 中逐个点击改字改色。
-2. **专属 `panda_bamboo` 品牌主题**：已在 `scripts/ppt_diagram_kit.py` 中内置 **`panda_bamboo`** 主题并设为 Panda PPT 首选逻辑图色板：
+2. **专属 `panda_bamboo` 品牌主题**：已在 `scripts/ppt_diagram_kit.py` 中内置 **`panda_bamboo`** 主题并设为 Hunter Panda PPT 首选逻辑图色板：
    - **静默白瓷浅底（80%–85% 面积）**：画布保持纯白 `#FFFFFF` 或淡云雾 `#F5F6F9` / 淡竹青 `#ECFBF3` 承托层，严禁大面积深色底块或混浊黑阴影（浅色投影统一采用淡青灰低透明色偏）。
    - **唯一视觉聚核（10%–15% 面积）**：将高饱和熊猫竹青绿渐变（`#34DF84 → #00C560 → #00823E`）聚焦在页面唯一的**核心突破层、共享数据中台或中央流转引擎**（`draw_focal_core_hub` / `draw_focal_hero_slab`），配合双层同心光环与汇聚箭头建立第一眼重心。
    - **克制子线点缀（≤ 5% 面积）**：仅在区分 OpenAPI 数据流（科技蓝 `#1890FF`）或营销裂变/增长支路（活力橙 `#FF801A`）时做细线或微标区分，并始终配齐中文标签。
 3. **默认纯中文 & 极简净空**：
    - 默认不添加装饰性全大写英文眉标（保留 `SaaS`、`OpenAPI`、`REST`、`AI`、`CRM`、`BI` 等真实技术缩写）。
-   - 严格遵守 Panda PPT **净空硬规则**：使用「标准内容页-带标题」母版时，**主标题下方不加导语小字，正文区最下方（页脚上方）不加来源/口径底注小字**，逻辑图主体在 `top 2.68 cm – bottom 17.08 cm`（即 `1.06" – 6.72"`）黄金空间内舒展排布。
+   - 严格遵守 Hunter Panda PPT **净空硬规则**：使用「标准内容页-带标题」母版时，**主标题下方不加导语小字，正文区最下方（页脚上方）不加来源/口径底注小字**，逻辑图主体在 `top 2.68 cm – bottom 17.08 cm`（即 `1.06" – 6.72"`）黄金空间内舒展排布。
 
 ---
 
@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 from pptx import Presentation
 
-SKILL_DIR = Path("~/.gemini/config/skills/panda-ppt").expanduser()
+SKILL_DIR = Path("~/.gemini/config/skills/hunter-panda-ppt").expanduser()
 sys.path.insert(0, str(SKILL_DIR / "scripts"))
 import ppt_diagram_kit as kit
 import design_engine as de

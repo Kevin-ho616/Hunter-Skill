@@ -1,4 +1,4 @@
-# Panda PPT
+# Hunter Panda PPT · 小熊美家演示文稿
 
 为**北京小熊美家科技有限公司**（核心品牌「**熊猫系统**」，官网 `www.jiazhengye.cn`）的产品宣讲、门店数字化解决方案、OpenAPI 技术评审、行业白皮书和经营项目汇报制作原生可编辑 PowerPoint。支持按图挑选样页、保留原文保真美化现有稿件，或从业务文档与经营数据开始策划新稿。
 
@@ -6,13 +6,13 @@
 
 ## 一键安装与自动更新
 
-可通过 Skills CLI 全局安装，或完整复制仓库根目录下的 `panda-ppt/` 文件夹至技能加载目录（如 `~/.agents/skills/panda-ppt`）：
+可通过 Skills CLI 全局安装，或完整复制仓库根目录下的 `hunter-panda-ppt/` 文件夹至技能加载目录（如 `~/.agents/skills/hunter-panda-ppt`）：
 
 ```bash
-npx -y skills@latest add Kevin-ho616/Hunter-Skill --skill panda-ppt -g -y
+npx -y skills@latest add Kevin-ho616/Hunter-Skill --skill hunter-panda-ppt -g -y
 ```
 
-每次调用前会按 `SKILL.md` 运行 `python3 -B scripts/sync_github.py` 检查 `Kevin-ho616/Hunter-Skill` 主分支的 `panda-ppt/` 更新；首次核对后记录本地版本，后续有更新时自动备份至 `~/.codex/skill-backups/panda-ppt/` 并同步变更（保留本地 `.venv`），断网或冲突时保护本地稿不强覆盖。
+每次调用前会按 `SKILL.md` 运行 `python3 -B scripts/sync_github.py` 检查 `Kevin-ho616/Hunter-Skill` 主分支的 `hunter-panda-ppt/` 更新；首次核对后记录本地版本，后续有更新时自动备份至 `~/.codex/skill-backups/hunter-panda-ppt/` 并同步变更（保留本地 `.venv`），断网或冲突时保护本地稿不强覆盖。
 
 ## 品牌调性与 VI 概览
 
@@ -41,7 +41,7 @@ npx -y skills@latest add Kevin-ho616/Hunter-Skill --skill panda-ppt -g -y
 
 **9 份样册 · 63 张可编辑样页 · 11 类汇报任务**。点击下表中的分类，查看每张样页的缩略图、标题、源文件和页码。
 
-[![Panda PPT 版式索引总览，点击查看全部分类和原样册页码](references/layout-index/00.jpg)](references/layout-index.md)
+[![Hunter Panda PPT 版式索引总览，点击查看全部分类和原样册页码](references/layout-index/00.jpg)](references/layout-index.md)
 
 | 汇报任务 | 适合呈现的内容 | 合订索引中的样页 |
 | --- | --- | ---: |
@@ -61,10 +61,10 @@ npx -y skills@latest add Kevin-ho616/Hunter-Skill --skill panda-ppt -g -y
 
 ## 使用示例
 
-- **找样页**　用 `/panda-ppt` 找一张适合对比熊猫系统标准版、旗舰版与到家云配置的表格，给出原样册和页码。
-- **美化原稿**　用 `/panda-ppt` 整理这份连锁家政门店数字化方案稿。保留全部文案、价格、指标和备注，把获客、匹配、签约与中台画成可编辑架构图。
-- **局部修改**　用 `/panda-ppt` 只更新第 6 页图表和内嵌工作簿中的季度签约数据，保留其他页的内容与样式。
-- **策划新稿**　用 `/panda-ppt` 根据月度运营周报拟一份面向管理层的经营复盘汇报。先确认内容，再给分页稿，最后用小熊美家母版生成 PPTX。
+- **找样页**　用 `/hunter-panda-ppt` 找一张适合对比熊猫系统标准版、旗舰版与到家云配置的表格，给出原样册和页码。
+- **美化原稿**　用 `/hunter-panda-ppt` 整理这份连锁家政门店数字化方案稿。保留全部文案、价格、指标和备注，把获客、匹配、签约与中台画成可编辑架构图。
+- **局部修改**　用 `/hunter-panda-ppt` 只更新第 6 页图表和内嵌工作簿中的季度签约数据，保留其他页的内容与样式。
+- **策划新稿**　用 `/hunter-panda-ppt` 根据月度运营周报拟一份面向管理层的经营复盘汇报。先确认内容，再给分页稿，最后用小熊美家母版生成 PPTX。
 
 ## 样册和品牌规范
 
@@ -91,7 +91,7 @@ npx -y skills@latest add Kevin-ho616/Hunter-Skill --skill panda-ppt -g -y
 若迁移至新环境缺少 `.venv`，可在技能目录中用 [uv](https://docs.astral.sh/uv/) 一键初始化：
 
 ```bash
-cd "${SKILL_DIR:-$HOME/.agents/skills/panda-ppt}"
+cd "${SKILL_DIR:-$HOME/.agents/skills/hunter-panda-ppt}"
 uv venv --python 3.11 .venv
 uv pip install --python .venv/bin/python -r ppt-master/requirements.txt
 .venv/bin/python ppt-master/scripts/attribution_guard.py

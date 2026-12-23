@@ -1,4 +1,0 @@
-interface:
-  display_name: "Panda PPT"
-  short_description: "按内容生成十类原生主图，使用北京小熊美家（熊猫系统）VI 母版策划、美化和编辑 PPTX"
-  default_prompt: "使用 $panda-ppt。有原稿要美化时保留全部内容。从主题开始时先与我定稿，再给分页内容并排版。用小熊美家（熊猫系统）母版和 52 条设计原则核对最终 PPTX。"

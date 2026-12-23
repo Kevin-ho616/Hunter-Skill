@@ -1,9 +1,9 @@
 ---
-name: panda-ppt
-description: 为北京小熊美家科技有限公司（核心品牌：熊猫系统 / Panda PPT）制作、保真美化、局部编辑和审阅原生可编辑 PowerPoint。用于泛家政与到家服务 SaaS 产品宣讲、门店数字化解决方案、OpenAPI 技术评审、行业白皮书与经营项目汇报。内置十类 120 种原生主图、2.5D/3D 高阶原生逻辑与系统架构图引擎（panda_bamboo 主题），并强制执行“初稿 → 终稿前真机字宽排版质检与主动调优 → 终稿交付”闭环。
+name: hunter-panda-ppt
+description: 为北京小熊美家科技有限公司（核心品牌：熊猫系统 / Hunter Panda PPT）制作、保真美化、局部编辑和审阅原生可编辑 PowerPoint。用于泛家政与到家服务 SaaS 产品宣讲、门店数字化解决方案、OpenAPI 技术评审、行业白皮书与经营项目汇报。内置十类 120 种原生主图、2.5D/3D 高阶原生逻辑与系统架构图引擎（panda_bamboo 主题），并强制执行“初稿 → 终稿前真机字宽排版质检与主动调优 → 终稿交付”闭环。
 ---
 
-# Panda PPT
+# Hunter Panda PPT · 小熊美家演示文稿
 
 面向**北京小熊美家科技有限公司**（核心品牌「**熊猫系统**」，官网 `www.jiazhengye.cn`，旗下涵盖熊猫系统中介标准版/旗舰版、熊猫到家云、熊猫职培云、熊猫AI课/云课堂、熊猫物保云、熊猫养老云及 OpenAPI 开放平台）的企业级演示文稿技能。整体视觉延续品牌**亲和可信、现代科技、专业务实、数据闭环驱动**的 VI 调性。
 
@@ -15,7 +15,7 @@ description: 为北京小熊美家科技有限公司（核心品牌：熊猫系�
 python3 -B "${SKILL_DIR}/scripts/sync_github.py"
 ```
 
-- 只跟踪 [Hunter-Skill 主分支的本技能目录](https://github.com/Kevin-ho616/Hunter-Skill/tree/main/panda-ppt)。首次使用时脚本核对安装文件并记录版本；后续无更新时直接继续，有更新时自动拉取、校验、备份到 `~/.codex/skill-backups/panda-ppt/` 并写入，同时保留本地 `.venv` 环境。
+- 只跟踪 [Hunter-Skill 主分支的本技能目录](https://github.com/Kevin-ho616/Hunter-Skill/tree/main/hunter-panda-ppt)。首次使用时脚本核对安装文件并记录版本；后续无更新时直接继续，有更新时自动拉取、校验、备份到 `~/.codex/skill-backups/hunter-panda-ppt/` 并写入，同时保留本地 `.venv` 环境。
 - 更新成功后立即从磁盘重读新版 `SKILL.md` 和所需资源，再执行当前任务；本次重读不重复检查。
 - 网络或权限受限、版本不明、与本地修改冲突或校验失败时，保留原文件和原有同步基准，明确说明原因；只有本地副本完整可用时才继续，下次调用再查。拉取更新不上传本地文件，也不触发维护者的发布流程。
 
@@ -48,7 +48,7 @@ python3 -B "${SKILL_DIR}/scripts/sync_github.py"
 
 ## 使用工具
 
-令 `SKILL_DIR` 指向当前 `SKILL.md` 所在的真实目录（Codex 与 Antigravity 共用源目录为 `~/.agents/skills/panda-ppt`）。新稿优先在起稿副本上用 `python-pptx` 编辑。使用引擎前先读[引擎与素材库](references/ppt-master-engine.md)，用配套 Python 执行 `ppt-master/scripts/attribution_guard.py`。通用引擎只提供工具与构图参考，品牌规范始终服从本技能。配音和音效优先按用户要求使用本地资源，未经授权不上传素材。
+令 `SKILL_DIR` 指向当前 `SKILL.md` 所在的真实目录（Codex 与 Antigravity 共用源目录为 `~/.agents/skills/hunter-panda-ppt`）。新稿优先在起稿副本上用 `python-pptx` 编辑。使用引擎前先读[引擎与素材库](references/ppt-master-engine.md)，用配套 Python 执行 `ppt-master/scripts/attribution_guard.py`。通用引擎只提供工具与构图参考，品牌规范始终服从本技能。配音和音效优先按用户要求使用本地资源，未经授权不上传素材。
 
 ## 用法一 · 保留原稿内容，优化设计
 

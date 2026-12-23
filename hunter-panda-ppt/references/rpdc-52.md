@@ -1,4 +1,4 @@
-# 52 条设计原则在 Panda PPT（小熊美家 · 熊猫系统）中的用法
+# 52 条设计原则在 Hunter Panda PPT（小熊美家 · 熊猫系统）中的用法
 
 编号、名称与原条目一一对应，排版动作和验收依据针对公司演示稿编写。两种工作方式都使用本表。[RPDC 项目原站](https://rpdc.xiaohongshu.com/52-design-principles)
 

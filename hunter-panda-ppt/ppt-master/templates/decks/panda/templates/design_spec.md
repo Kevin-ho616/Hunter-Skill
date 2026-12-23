@@ -3,7 +3,7 @@ deck_id: panda
 kind: deck
 category: brand
 summary: 北京小熊美家科技有限公司（熊猫系统）标准浅色演示母版工作区，覆盖封面、目录、章节过渡、标准内容页与收尾页，适用于泛家政 SaaS 产品宣讲、经营复盘、技术评审与实施交付汇报。
-keywords: [小熊美家, 熊猫系统, Panda PPT, 家政SaaS, 到家服务, 企业汇报, 解决方案]
+keywords: [小熊美家, 熊猫系统, Hunter Panda PPT, 家政SaaS, 到家服务, 企业汇报, 解决方案]
 primary_color: "#00C560"
 canvas_format: ppt169
 canvas_width: 1280

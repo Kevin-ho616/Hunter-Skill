@@ -1,4 +1,4 @@
-# PPT Master 引擎与资源库集成手册（Panda PPT）
+# PPT Master 引擎与资源库集成手册（Hunter Panda PPT）
 
 本技能在 `ppt-master/` 目录下完整内置了 **PPT Master v6.6.0**（MIT License, Copyright (c) 2025-2026 Hugo He, [official repo](https://github.com/hugohe3/ppt-master)）的脚本引擎、路由工作流、质量门禁、图标/图表/表格/风格模板库，并在其中预置并注册了**北京小熊美家科技有限公司（熊猫系统）**原生品牌与母版工作区：
 
@@ -33,7 +33,7 @@
 | 资源类别 | 路径（相对于 `ppt-master/`） | 用法说明（结合小熊美家 VI 规范） |
 | --- | --- | --- |
 | **小熊美家原生模板** | `templates/decks/panda`<br>`templates/brands/panda` | 引擎定义 `Panda Cover` 与 `Panda Content` 两个页面家族。原生起稿为一个母版下的「熊猫系统 · 封面」、「标准内容页-带标题」两种版式，含像素坐标（`1280×720` 对应 `33.87×19.05 cm`）、右侧熊猫数字化 IP 封面背景与官方双行透明标识。 |
-| **5 套矢量 SVG 图标库** | `templates/icons/`<br>(`tabler-outline`、`tabler-filled`、`phosphor-duotone`、`chunk-filled`、`simple-icons`) | **Panda PPT 首选 `tabler-outline`**（线性，常规配 `#5E5E66` 深灰、焦点配 `#00823E` 深竹绿），同一套稿件只选一种主图标库；生态平台标识（微信、美团等）用 `simple-icons`。同步工具：`scripts/icon_sync.py`。 |
+| **5 套矢量 SVG 图标库** | `templates/icons/`<br>(`tabler-outline`、`tabler-filled`、`phosphor-duotone`、`chunk-filled`、`simple-icons`) | **Hunter Panda PPT 首选 `tabler-outline`**（线性，常规配 `#5E5E66` 深灰、焦点配 `#00823E` 深竹绿），同一套稿件只选一种主图标库；生态平台标识（微信、美团等）用 `simple-icons`。同步工具：`scripts/icon_sync.py`。 |
 | **图表模板与词汇表** | `templates/charts/`<br>`templates/charts/chart-vocabulary.md` | 涵盖折线、柱图、堆积柱、瀑布桥图、面积、雷达、散点、桑基、热力图、漏斗、仪表盘等；先读 `chart-vocabulary.md`，用 `scripts/visualization_recall.py` 检索。 |
 | **表格模板与词汇表** | `templates/tables/`<br>`templates/tables/table-vocabulary.md` | 涵盖版本规格对比表、能力矩阵、分级表、经营指标表、评分矩阵（Harvey Balls）、实施记录表；先读 `table-vocabulary.md`。 |
 | **14 套高阶风格参考** | `templates/styles/`<br>`references/visual-styles/_index.md` | 小熊美家场景最契合：`solution-proposal`、`product-launch`、`operating-review`、`mbb-consulting`、`consulting-decision`、`technical-deepdive`。注意：风格仅指导构图与信息组织，配色与页眉页脚服从小熊美家品牌真值。 |
@@ -45,7 +45,7 @@
 
 ## 三、高频工具脚本速查（`ppt-master/scripts/`）
 
-以下脚本均可在任意路线中独立调用（先设置 `SKILL_DIR="$HOME/.gemini/config/skills/panda-ppt"`、`PY="${SKILL_DIR}/.venv/bin/python"`、`ENGINE_DIR="${SKILL_DIR}/ppt-master"`）：
+以下脚本均可在任意路线中独立调用（先设置 `SKILL_DIR="$HOME/.gemini/config/skills/hunter-panda-ppt"`、`PY="${SKILL_DIR}/.venv/bin/python"`、`ENGINE_DIR="${SKILL_DIR}/ppt-master"`）：
 
 ```bash
 # 0. 完整性自检（每次启用引擎前运行）
@@ -92,7 +92,7 @@
 
 ---
 
-## 五、与 Panda PPT 核心规范的优先级约定
+## 五、与 Hunter Panda PPT 核心规范的优先级约定
 
 当 `ppt-master` 通用规则与小熊美家（熊猫系统）专属规范同时生效时，遵循以下分工：
 

@@ -16,8 +16,8 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "Kevin-ho616/Hunter-Skill"
 BRANCH = "main"
-DIRECTORY = "panda-ppt"
-NAME = "panda-ppt"
+DIRECTORY = "hunter-panda-ppt"
+NAME = "hunter-panda-ppt"
 PRIVATE = False
 STATE = ".github-sync-base"
 SCRIPT = "scripts/sync_github.py"

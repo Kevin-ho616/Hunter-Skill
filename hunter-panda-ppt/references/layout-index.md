@@ -1,4 +1,4 @@
-# Panda PPT 版式索引
+# Hunter Panda PPT 版式索引
 
 [打开原生 PPTX 索引](layout-index.pptx) · [打开带书签的 PDF](layout-index.pdf) · 9 份原生样册 · 63 张样页 · 11 类汇报任务
 

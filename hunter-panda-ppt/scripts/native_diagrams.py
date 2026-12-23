@@ -1,4 +1,4 @@
-"""Generate native, editable diagrams in the Panda PPT (小熊美家 · 熊猫系统) PowerPoint master."""
+"""Generate native, editable diagrams in the Hunter Panda PPT (小熊美家 · 熊猫系统) PowerPoint master."""
 
 import argparse
 import json

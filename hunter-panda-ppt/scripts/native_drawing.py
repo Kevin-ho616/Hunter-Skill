@@ -1,4 +1,4 @@
-"""PowerPoint drawing primitives, in points on the 960 × 540 Panda PPT canvas."""
+"""PowerPoint drawing primitives, in points on the 960 × 540 Hunter Panda PPT canvas."""
 
 import re
 import unicodedata

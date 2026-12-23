@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-layout_audit.py — Panda PPT 终稿前真机字宽与空间呼吸感强制质检门禁 (Draft -> Audit & Refine -> Final).
+layout_audit.py — Hunter Panda PPT 终稿前真机字宽与空间呼吸感强制质检门禁 (Draft -> Audit & Refine -> Final).
 
 使用本机 Microsoft PowerPoint 原版微软雅黑字体文件 (msyh.ttc / msyhbd.ttc，无 Office 时回退苹方)
 精确度量每一页「标准内容页-带标题」在真实放映态下的字宽、折行行数、真实底边与模块留白，自动拦截：
