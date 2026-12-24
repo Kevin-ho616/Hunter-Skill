@@ -16,6 +16,7 @@ from native_drawing import (
     GLASS,
     INK,
     PALE,
+    PALETTE,
     RED,
     WHITE,
     Canvas,
@@ -24,6 +25,7 @@ from native_drawing import (
     lines,
     point,
     sub,
+    swatch,
     typeset,
 )
 from pptx import Presentation
@@ -177,8 +179,15 @@ class Diagram(Canvas):
         self.d, self.items = d, d["items"]
         self.n, self.focus = len(self.items), d.get("focus", 0) - 1
 
+    def tone(self, i):
+        return swatch(i, self.focus)
+
     def accent(self, i):
-        return RED if i == self.focus else DARK
+        return self.tone(i)[0]
+
+    def sym(self, i):
+        syms = self.d.get("symbols")
+        return syms[i] if syms else None
 
     def block(self, i, x, y, w, align="l", size=20, body=15, limit=2):
         title, desc = self.items[i]
@@ -186,7 +195,7 @@ class Diagram(Canvas):
             h = 1.42 * body * len(lines(desc, w, body, limit)) if desc else 0
             self.text(
                 x,
-                y - (h + 6) / 2 if desc else y,
+                y - (h + 10) / 2 if desc else y,
                 w,
                 title,
                 size,
@@ -195,7 +204,7 @@ class Diagram(Canvas):
                 align,
             )
             if desc:
-                self.text(x, y + size * 0.71 + 3, w, desc, body, BODY, False, align, limit)
+                self.text(x, y + size * 0.71 + 5, w, desc, body, BODY, False, align, limit)
 
     def dial(self):
         x, y = 227, 298
@@ -211,8 +220,8 @@ class Diagram(Canvas):
             self.line(arc(x, y, 161, 118, 243), "DCDCDC", 3, "章节范围")
             self.line(arc(x, y, 178, -58, 58), EDGE, 0.9, "章次索引")
             if self.focus >= 0:
-                self.text(x - 88, y - 19, 176, f"{self.focus + 1:02d}", 85, RED, True, "c")
-                self.text(x - 99, y + 52, 198, self.items[self.focus][0], 18, INK, True, "c")
+                self.text(x - 88, y - 24, 176, f"{self.focus + 1:02d}", 76, RED, True, "c")
+                self.text(x - 99, y + 56, 198, self.items[self.focus][0], 18, INK, True, "c")
             else:
                 self.text(x - 110, y, 220, self.d.get("subject", "目录"), 30, INK, True, "c", 2)
         for i, (a, _b) in enumerate(self.items):
@@ -225,7 +234,11 @@ class Diagram(Canvas):
                 self.dot(dx, dy, 5.5 if i == self.focus else 3.5, co, WHITE, 1)
                 if i == self.focus:
                     self.line(arc(x, y, 161, deg - 44 / (n - 1), deg + 44 / (n - 1)), RED, 4, "当前章")
-                self.text(488, yy, 66, f"{i + 1:02d}", 27, co, True)
+                if self.sym(i):
+                    self.text(484, yy, 38, f"{i + 1:02d}", 22, co, True)
+                    self.icon(self.sym(i), 538, yy, size=18, color=co, badge="soft", focus=i == self.focus)
+                else:
+                    self.text(488, yy, 66, f"{i + 1:02d}", 27, co, True)
                 self.block(i, 562, yy, 355, body=14 if n == 6 else 15, limit=1)
 
     def rows(self, route):
@@ -249,7 +262,18 @@ class Diagram(Canvas):
                 if i:
                     self.line([(x, y - step / 2), (917, y - step / 2)], "DCDCDC", 0.7, "条目分隔")
                 if route == "wheel":
-                    self.text(x, y, 46, f"{i + 1:02d}", 18, co, True)
+                    if self.sym(i):
+                        self.icon(
+                            self.sym(i),
+                            x + 19,
+                            y,
+                            size=17 if n > 5 else 20,
+                            color=co,
+                            badge="soft",
+                            focus=i == self.focus,
+                        )
+                    else:
+                        self.text(x, y, 46, f"{i + 1:02d}", 18, co, True)
                     self.block(
                         i,
                         x + 56,
@@ -261,9 +285,32 @@ class Diagram(Canvas):
                     )
                 else:
                     if agenda:
-                        self.text(x, y, 77, f"{i + 1:02d}", min(36, step * 0.6), co, True)
+                        if self.sym(i):
+                            self.text(x, y, 42, f"{i + 1:02d}", min(26, step * 0.52), co, True)
+                            self.icon(
+                                self.sym(i),
+                                x + 59,
+                                y,
+                                size=min(18, step * 0.42),
+                                color=co,
+                                badge="soft",
+                                focus=i == self.focus,
+                            )
+                        else:
+                            self.text(x, y, 77, f"{i + 1:02d}", min(36, step * 0.6), co, True)
                     else:
-                        self.line([(x, y), (x + 15, y)], co, 3, "并列项")
+                        if self.sym(i):
+                            self.icon(
+                                self.sym(i),
+                                x + 14,
+                                y,
+                                size=min(18, step * 0.42),
+                                color=co,
+                                badge="ring",
+                                focus=i == self.focus,
+                            )
+                        else:
+                            self.line([(x, y), (x + 15, y)], co, 3, "并列项")
                     left = x + (85 if agenda else 36)
                     self.text(left, y, 270, a, sz, RED if i == self.focus else INK, True)
                     self.text(
@@ -294,7 +341,7 @@ class Diagram(Canvas):
             a = -90 + i * delta
             b = a + delta
             mid = (a + b) / 2
-            fill = ("F6F6F6", "D2D2D2", "A0A0A0") if i % 2 else ("FFFFFF", "E5E5E5", "BCBCBC")
+            vivid, deep, _pale, fill, _bevel = self.tone(i)
             with self.group("环节 " + title):
                 band = (
                     arc(x, y, r, a + 1, b - 1)
@@ -302,12 +349,12 @@ class Diagram(Canvas):
                     + arc(x, y, inner, b - 1, a + 1)
                     + [point(x, y, r * 0.81, a + 10)]
                 )
-                self.poly("顺时针弧形箭头", band, fill, WHITE, 0.8, mid + 67)
+                self.poly("顺时针弧形箭头", band, fill, WHITE, 1.3, mid + 67)
                 self.line(
-                    arc(x, y, r + 3, a + 2, b - 2), self.accent(i), 3.3 if i == self.focus else 1.1, "方向"
+                    arc(x, y, r + 3, a + 2, b - 2), vivid, 3.3 if i == self.focus else 1.6, "方向"
                 )
                 dx, dy = point(x, y, 0.81 * r, mid + 3)
-                self.text(dx - 29, dy, 58, f"{i + 1:02d}", 24 if n <= 5 else 20, self.accent(i), True, "c")
+                self.text(dx - 29, dy, 58, f"{i + 1:02d}", 24 if n <= 5 else 20, deep, True, "c")
 
     def iris(self):
         self.ring(480, 295, 165)
@@ -318,10 +365,29 @@ class Diagram(Canvas):
             x, y = point(480, 295, 175, a)
             yy = 186 if top else 404
             with self.group("注解 " + title):
-                self.line(
-                    [(x, y), (674 if right else 286, y), (694 if right else 266, yy)], self.accent(i), 1
-                )
-                self.dot(x, y, 4, self.accent(i), WHITE, 1)
+                if self.sym(i):
+                    self.line(
+                        [(x, y), (650 if right else 310, y), (665 if right else 295, yy)],
+                        self.accent(i),
+                        1,
+                    )
+                    self.dot(x, y, 4, self.accent(i), WHITE, 1)
+                    self.icon(
+                        self.sym(i),
+                        680 if right else 280,
+                        yy,
+                        size=17,
+                        color=self.accent(i),
+                        badge="ring",
+                        focus=i == self.focus,
+                    )
+                else:
+                    self.line(
+                        [(x, y), (674 if right else 286, y), (694 if right else 266, yy)],
+                        self.accent(i),
+                        1,
+                    )
+                    self.dot(x, y, 4, self.accent(i), WHITE, 1)
                 self.block(i, 704 if right else 42, yy, 214, "l" if right else "r", size=21, body=15)
 
     def track(self):
@@ -344,7 +410,10 @@ class Diagram(Canvas):
                 dx = 480 + (k - (m - 1) / 2) * (804 / m)
                 with self.group(self.items[i][0]):
                     self.dot(dx, y, 22, WHITE, self.accent(i), 2.3)
-                    self.text(dx - 21, y, 42, f"{i + 1:02d}", 16, self.accent(i), True, "c")
+                    if self.sym(i):
+                        self.icon(self.sym(i), dx, y, size=19, color=self.accent(i), badge="none", focus=i == self.focus)
+                    else:
+                        self.text(dx - 21, y, 42, f"{i + 1:02d}", 16, self.accent(i), True, "c")
                     self.block(i, dx - 94, 161 if not j else 426, 188, "c", 18, 14)
         if self.d.get("subject"):
             self.text(185, 293, 590, self.d["subject"], 21, INK, True, "c")
@@ -366,14 +435,18 @@ class Diagram(Canvas):
                 self.poly(
                     "连续带",
                     upper + ([(end + tip, upper[-1][-1] + 22)] if tip else []) + lower,
-                    ("A0A0A0", "DCDCDC", "F1F1F1") if i % 2 else ("F1F1F1", "C8C8C8", "A0A0A0"),
-                    None,
+                    self.tone(i)[3],
+                    WHITE,
+                    0.9,
                     angle=0,
                 )
                 cx = x + w / 2
                 cy = y - 39.5
-                self.dot(cx, cy, 25, WHITE, self.accent(i), 1.6)
-                self.text(cx - 22, cy, 44, f"{i + 1:02d}", 18, self.accent(i), True, "c")
+                self.dot(cx, cy, 25, WHITE, self.accent(i), 1.8)
+                if self.sym(i):
+                    self.icon(self.sym(i), cx, cy, size=22, color=self.accent(i), badge="none", focus=i == self.focus)
+                else:
+                    self.text(cx - 22, cy, 44, f"{i + 1:02d}", 18, self.accent(i), True, "c")
                 self.line(
                     [(cx, cy - 27 if i % 2 else cy + 27), (cx, 233 if i % 2 else 350)], self.accent(i), 1
                 )
@@ -388,7 +461,10 @@ class Diagram(Canvas):
             self.poly("前进", [(483, 284), (498, 293), (483, 302)], DARK)
             for i, x in enumerate((235, 725)):
                 self.dot(x, 293, 25, WHITE, self.accent(i), 2)
-                self.text(x - 22, 293, 44, f"{i + 1:02d}", 18, self.accent(i), True, "c")
+                if self.sym(i):
+                    self.icon(self.sym(i), x, 293, size=22, color=self.accent(i), badge="none", focus=i == self.focus)
+                else:
+                    self.text(x - 22, 293, 44, f"{i + 1:02d}", 18, self.accent(i), True, "c")
                 self.block(i, x - 183, 193 if not i else 393, 366, "c", 20, 16, 3)
             return
         pts = [(151 + 640 * k / (m - 1), 207) for k in range(m)]
@@ -400,7 +476,10 @@ class Diagram(Canvas):
             direction = 1 if i < m else -1
             with self.group(self.items[i][0]):
                 self.dot(x, y, 18, WHITE, self.accent(i), 2)
-                self.text(x - 20, y, 40, str(i + 1), 16, self.accent(i), True, "c")
+                if self.sym(i):
+                    self.icon(self.sym(i), x, y, size=16, color=self.accent(i), badge="none", focus=i == self.focus)
+                else:
+                    self.text(x - 20, y, 40, str(i + 1), 16, self.accent(i), True, "c")
                 self.block(i, x - 98, y - direction * 61, 196, "c", 17, 13, 2)
                 if i + 1 == m:
                     self.poly("转向", [(875, 293), (887, 293), (881, 303)], DARK)
@@ -451,6 +530,7 @@ class Diagram(Canvas):
                 y = 295 + step * (slot - (len(leaves) - 1) / 2)
                 a, b = self.items[i - 1]
                 col = self.accent(i - 1)
+                vivid, _deep, pale, face, _bevel = self.tone(depth)
                 h = min(92, step - 9) if b else min(60, step - 10)
                 s = self.shape(
                     a,
@@ -458,9 +538,9 @@ class Diagram(Canvas):
                     y - h / 2,
                     w,
                     h,
-                    GLASS if not depth else PALE,
-                    col if i - 1 == self.focus else None,
-                    1.5,
+                    face if not depth else pale,
+                    PALETTE["focus"][0] if i - 1 == self.focus else vivid,
+                    1.8 if i - 1 == self.focus else 1.0,
                     35,
                 )
                 sz = 16 if levels == 4 or len(leaves) > 4 else 18
@@ -500,16 +580,27 @@ class Diagram(Canvas):
                         (mirror(614), t + 7),
                         (mirror(452), t + 7, mirror(462), y + 9, mirror(327), y + 9),
                     ],
-                    ("F1F1F1", "C8C8C8", "E5E5E5"),
+                    self.tone(i)[3],
                     angle=30,
                 )
                 self.line(
-                    [(mirror(322), y), (mirror(462), y, mirror(452), t, mirror(614), t)], self.accent(i), 1.2
+                    [(mirror(322), y), (mirror(462), y, mirror(452), t, mirror(614), t)], self.accent(i), 1.4
                 )
                 px, py = (567, t + (y - t) * 0.033) if incoming else (337, y)
                 px = mirror(px)
                 self.poly("指向", [(px - 5, py - 5), (px + 5, py), (px - 5, py + 5)], self.accent(i))
-                self.dot(mirror(321), y, 4, self.accent(i))
+                if self.sym(i):
+                    self.icon(
+                        self.sym(i),
+                        mirror(321),
+                        y,
+                        size=18,
+                        color=self.accent(i),
+                        badge="ring",
+                        focus=i == self.focus,
+                    )
+                else:
+                    self.dot(mirror(321), y, 4, self.accent(i))
                 self.block(
                     i,
                     42 if incoming else 663,
@@ -522,9 +613,12 @@ class Diagram(Canvas):
                 )
         x = mirror(747)
         with self.group("共用对象"):
-            self.dot(x, 295, 153, ("FAFAFA", "DCDCDC"), angle=125)
-            self.dot(x, 295, 131, WHITE, EDGE, 0.8)
-            self.line(arc(x, 295, 143, 154 if incoming else -26, 206 if incoming else 26), DARK, 3, "接口")
+            c_vivid, _c_deep, _c_pale, c_face, _c_bevel = self.tone(center)
+            self.dot(x, 295, 153, c_face, angle=125)
+            self.dot(x, 295, 131, WHITE, c_vivid, 0.9)
+            self.line(arc(x, 295, 143, 154 if incoming else -26, 206 if incoming else 26), c_vivid, 3, "接口")
+            if self.sym(center):
+                self.icon(self.sym(center), x, 200, size=22, color=c_vivid, badge="soft", focus=center == self.focus)
             self.block(center, x - 112, 295, 224, "c", 23, 15, 3)
 
     def levels(self, route):
@@ -536,9 +630,11 @@ class Diagram(Canvas):
             from native_illustrations import laminate
         for i in reversed(range(n)):
             y = 293 + (i - (n - 1) / 2) * step
+            tone = self.tone(i)
+            vivid, _deep, pale, face, bevel = tone
             with self.group("层级 " + self.items[i][0]):
                 if route == "layers":
-                    laminate(self, 253, y, 195, min(50, step * 0.53), i == self.focus, i)
+                    laminate(self, 253, y, 195, min(50, step * 0.53), i == self.focus, i, tone=tone)
                     x = 420
                 elif route == "funnel":
                     r = 205 - 163 * i / n
@@ -549,14 +645,12 @@ class Diagram(Canvas):
                     self.poly(
                         "筛选截面",
                         arc(249, top, r, 180, 0, ry) + arc(249, bot, b, 0, 180, b * 0.115),
-                        ("A0A0A0", "D2D2D2", "FAFAFA", "D2D2D2", "AFAFAF"),
+                        face,
                         angle=6,
                     )
-                    self.shape(
-                        "入口", 249 - r, top - ry, 2 * r, 2 * ry, ("A0A0A0", "E5E5E5"), WHITE, 1, 100, True
-                    )
+                    self.shape("入口", 249 - r, top - ry, 2 * r, 2 * ry, pale, WHITE, 1, 100, True)
                     self.line(
-                        arc(249, bot, b, 0, 180, b * 0.115), RED if i == self.focus else DARK, 1.6, "出口"
+                        arc(249, bot, b, 0, 180, b * 0.115), vivid, 1.8 if i == self.focus else 1.4, "出口"
                     )
                     x = 249 + b * 0.7
                 else:
@@ -564,23 +658,33 @@ class Diagram(Canvas):
                     q = 201 * (i + 1) / n
                     top = y - step / 2 + 3
                     bot = y + step / 2 - 3
-                    co = ("EBEBEB", "C8C8C8") if self.focus != i else ("FAFAFA", "DCDCDC")
                     self.poly(
-                        "主面", [(251 - p, top), (251 + p, top), (251 + q, bot), (251 - q, bot)], co, angle=40
+                        "主面", [(251 - p, top), (251 + p, top), (251 + q, bot), (251 - q, bot)], face, angle=40
                     )
                     self.poly(
                         "折面",
                         [(251 + p * 0.41, top), (251 + p, top), (251 + q, bot), (251 + q * 0.41, bot)],
-                        ("BCBCBC", "929292"),
+                        bevel,
                         angle=60,
                     )
                     if self.focus == i:
                         self.line([(251 - p, top), (251 - q, bot)], RED, 3, "关注层")
                     x = 251 + (p + q) / 2 * 0.74
-                co = self.accent(i)
-                self.line([(x, y), (495, y)], co if i == self.focus else EDGE, 1)
+                co = vivid
+                self.line([(x, y), (495, y)], co, 1.3 if i == self.focus else 1.0)
                 self.dot(x, y, 4, co, WHITE, 1)
-                self.text(510, y, 52, f"{i + 1:02d}", 18, co, True)
+                if self.sym(i):
+                    self.icon(
+                        self.sym(i),
+                        532,
+                        y,
+                        size=min(20, step * 0.36),
+                        color=co,
+                        badge="soft",
+                        focus=i == self.focus,
+                    )
+                else:
+                    self.text(510, y, 52, f"{i + 1:02d}", 18, co, True)
                 self.block(
                     i,
                     568,
@@ -606,19 +710,19 @@ class Diagram(Canvas):
                 picked = [i, j] == self.d.get("cell")
                 with self.group(row[0] + " / " + cols[j]):
                     if picked:
-                        self.shape("重点象限", x - 166, y - 59, 327, 118, GLASS, angle=15)
+                        self.shape("重点象限", x - 166, y - 59, 327, 118, PALETTE["focus"][2])
                         self.line([(x - 166, y - 59), (x - 166, y + 59)], RED, 3.4)
                     self.text(x - 153, y, 306, v, 22, RED if picked else BODY, picked, "c")
 
     def overlap(self):
         # Exact lens intersection from two equal circles.
         deg = degrees(acos(105 / 181))
-        for k, x in enumerate((375, 585)):
-            self.dot(x, 290, 181, ("EBEBEB", "FAFAFA"), EDGE, 0.9, angle=180 * k)
+        for k, (x, t) in enumerate(((375, swatch(0, -1)), (585, swatch(1, -1)))):
+            self.dot(x, 290, 181, t[3], t[0], 1.1, angle=180 * k)
         self.poly(
             "共有区域",
             arc(375, 290, 181, -deg, deg) + arc(585, 290, 181, 180 - deg, 180 + deg),
-            ("C8C8C8", "EBEBEB"),
+            ("DCEBF8", "ECFBF3"),
             WHITE,
             1.4,
             80,
@@ -628,21 +732,24 @@ class Diagram(Canvas):
 
     def exchange(self):
         for i, (x, v) in enumerate(((248, 1), (712, -1))):
+            vivid, _deep, _pale, face, _bevel = self.tone(i)
             with self.group(self.items[i][0]):
-                self.dot(x, 293, 145, GLASS, angle=40 + i * 100)
-                self.dot(x, 293, 125, WHITE)
+                self.dot(x, 293, 145, face, angle=40 + i * 100)
+                self.dot(x, 293, 125, WHITE, vivid, 1.0)
+                if self.sym(i):
+                    self.icon(self.sym(i), x, 198, size=24, color=vivid, badge="soft", focus=i == self.focus)
                 self.block(i, x - 104, 293, 208, "c", 21, 15, 3)
                 start, end = x + v * 121, x + v * 343
                 y = 293 - v * 80
                 self.line(
                     [(start, y), (start + v * 52, y - 66 * v, end - v * 48, y - 66 * v, end, y)],
-                    self.accent(i),
+                    vivid,
                     3,
                 )
                 self.poly(
                     "返回" if i else "传递",
                     [(end - 11 * v, y - 4 * v), (end + 4 * v, y + 6 * v), (end - 2 * v, y - 13 * v)],
-                    self.accent(i),
+                    vivid,
                 )
 
     def twin(self):
@@ -671,7 +778,7 @@ class Diagram(Canvas):
             self.poly(
                 "右侧回路" if j else "左侧回路",
                 loop,
-                ("A0A0A0", "EBEBEB", "AFAFAF", "F6F6F6", "A0A0A0"),
+                swatch(1 if j else 0, -1)[3],
                 angle=48 + j * 90,
             )
             for k in (0, 1):
@@ -803,6 +910,8 @@ def _draw(prs, d, route):
     slide = prs.slides.add_slide(layout)
     slide.shapes.title.text = lines(d["title"], 686, 28, 1)[0]
     c = Diagram(slide, d)
+    if "symbols" in d and len(d["symbols"]) != len(d["items"]):
+        raise ValueError("symbols 需按条目一一提供")
     if "counts" in d and route != "quadrants":
         raise ValueError("成对计数只适用顺序一致的双分类矩阵")
     if "stages" in d and route not in ("table", "stagegrid"):

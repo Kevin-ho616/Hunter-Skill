@@ -8,22 +8,29 @@ METAL = ("444444", "A0A0A0", "FAFAFA", "BCBCBC", "525252", "363636", "AFAFAF")
 CARBON = ("525252", "A0A0A0", "C8C8C8", "727272", "363636")
 
 
-def laminate(c, x, y, w, h, focus=False, level=0):
+def laminate(c, x, y, w, h, focus=False, level=0, tone=None):
     """An exploded layer with a registered plane, bevel and optional highlighted edge."""
     face = [(x - w, y), (x - 12, y - h), (x + w, y), (x + 12, y + h)]
     bevel = min(10, h * 0.22)
+    bevel_fill = tone[4] if tone else ("727272", "DCDCDC", "525252")
+    face_fill = (
+        tone[3]
+        if tone
+        else (("AFAFAF", "AFAFAF", "FFFFFF", "DCDCDC") if level % 2 == 0 else ("E5E5E5", "FAFAFA", "DCDCDC"))
+    )
+    edge_col = tone[0] if tone else (RED if focus else WHITE)
     c.poly(
         "切面",
         face[2:] + face[:1] + [(x - w, y + bevel), (x + 12, y + h + bevel), (x + w, y + bevel)],
-        ("727272", "DCDCDC", "525252"),
+        bevel_fill,
         angle=0,
     )
     c.poly(
         "承载面",
         face,
-        ("AFAFAF", "AFAFAF", "FFFFFF", "DCDCDC") if level % 2 == 0 else ("E5E5E5", "FAFAFA", "DCDCDC"),
-        EDGE,
-        0.6,
+        face_fill,
+        tone[0] if tone else EDGE,
+        0.75 if tone else 0.6,
         23,
     )
     grid = []
@@ -35,11 +42,11 @@ def laminate(c, x, y, w, h, focus=False, level=0):
                 return tuple(m * (1 - t) + n * t for m, n in zip(face[k % 4], face[l % 4], strict=False))
 
             grid.extend([pos(a, b), pos(a - 1, b + 1), None])
-    c.line(grid, "FAFAFA", 0.55, "平面分格")
-    c.line([face[0], face[3], face[2]], RED if focus else WHITE, 2 if focus else 0.9, "前缘")
+    c.line(grid, WHITE if tone else "FAFAFA", 0.6, "平面分格")
+    c.line([face[0], face[3], face[2]], RED if focus else edge_col, 2.2 if focus else (1.4 if tone else 0.9), "前缘")
     if focus:
         c.poly(
-            "定位框", [(x - 47, y), (x - 2, y - h * 0.25), (x + 47, y), (x + 2, y + h * 0.25)], None, RED, 1.4
+            "定位框", [(x - 47, y), (x - 2, y - h * 0.25), (x + 47, y), (x + 2, y + h * 0.25)], None, RED, 1.5
         )
 
 

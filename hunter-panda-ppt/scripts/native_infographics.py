@@ -2,7 +2,7 @@
 
 from math import sqrt
 
-from native_drawing import BODY, INK, RED, WHITE, arc, length, point
+from native_drawing import BODY, INK, PALETTE, RED, WHITE, arc, length, point, swatch
 from native_illustrations import camera, cylinder, illustrated
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
@@ -152,7 +152,7 @@ def icon(c, key, x, y, r=16, co=CARBON, accent=ACCENT):
             draw([(-12, 1), (-4, 9), (12, -9)], accent, 3)
             c.line(arc(x, y, 14 * k, -20, 307), co, 1.6 * k)
         else:
-            raise ValueError("请补充对应的原生图标：" + key)
+            c.icon(key, x, y, size=r * 1.88, color=co, sw=max(1.1, r * 0.115), badge="none", accent=accent)
 
 
 def info(c, i, x, y, w):
@@ -185,16 +185,17 @@ def dial(c):
         for j in range(m):
             a, b = -90 + 360 * j / m + 1, -90 + 360 * (j + 1) / m - 1
             v = j == c.focus
+            vivid, deep, _pale, face, _bevel = swatch(j, c.focus)
             c.poly(
                 "章节分区",
                 arc(x, y, 162, a, b) + arc(x, y, 128, b, a),
-                RED if v else TINT,
+                RED if v else face,
                 WHITE,
-                0.7,
+                0.8,
                 (a + b) / 2 + 65,
             )
             u, t = point(x, y, 145, (a + b) / 2)
-            c.text(u - 23, t, 46, f"{j + 1:02d}", 15, WHITE if v else CARBON, True, "c")
+            c.text(u - 23, t, 46, f"{j + 1:02d}", 15, WHITE if v else deep, True, "c")
             if v:
                 c.line(arc(x, y, 164, a, b), RED, 3, "当前章节")
         c.dot(x, y, 124, RIM, WHITE, 0.8, angle=37)
@@ -259,8 +260,8 @@ def loop(c):
         dx, dy = point(x, y, 139, angle)
         with c.group("环节 · " + c.items[j][0]):
             for dy0, fill in (
-                (5, ("A0A0A0", "BCBCBC")),
-                (0, (GRAPHITE, SATIN, ("727272", "525252", "444444"), ("EBEBEB", "D2D2D2", "929292"))[j]),
+                (5, ("C8C8C8", "DCDCDC")),
+                (0, swatch(j, c.focus)[3]),
             ):
                 arrow = (
                     arc(x, y + dy0, 165, a + 1, b - 1)
@@ -316,11 +317,11 @@ def conveyor(c):
             c.text(x, 125, w, c.d["roles"][i], 14, CARBON, True, "c")
             hub(c, cx, 182, 31, c.d["symbols"][i])
             end = x + w - 2
-            g = RED if i == c.focus else GRAPHITE
+            g = swatch(i, c.focus)[0]
             c.poly(
                 "阶段折带",
                 [(x, 237), (end - 14, 237), (end, 261), (end - 14, 285), (x, 285), (x + 14 if i else x, 261)],
-                FROST,
+                swatch(i, c.focus)[2],
                 angle=88,
             )
             c.poly(
@@ -623,17 +624,12 @@ def strata(c, route):
                 c.poly(
                     "受光面",
                     [p[0], p[3], q[3], q[0]],
-                    (
-                        SATIN,
-                        ("C8C8C8", "A0A0A0", "828282"),
-                        ("DCDCDC", "AFAFAF", "828282"),
-                        ("F1F1F1", "D2D2D2", "A0A0A0"),
-                    )[i],
+                    swatch(i, c.focus)[3],
                     WHITE,
                     0.8,
                     30,
                 )
-                c.poly("背光面", [p[3], p[2], q[2], q[3]], ("A0A0A0", "525252", "727272"), WHITE, 0.8, 28)
+                c.poly("背光面", [p[3], p[2], q[2], q[3]], swatch(i, c.focus)[4], WHITE, 0.8, 28)
                 c.line([q[0], q[3], q[2]], RED if i == c.focus else CARBON, 1.3)
                 if i:
                     hatch = []

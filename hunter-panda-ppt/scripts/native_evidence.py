@@ -18,6 +18,7 @@ from native_compositions import (
     number,
     rule,
 )
+from native_drawing import CHART_BAR_DEFAULT, CHART_WF_NEG, CHART_WF_POS, CHART_WF_TOTAL, PALETTE, swatch
 from native_infographics import handoff
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
@@ -239,12 +240,12 @@ def plot(c, k, vals):
         for i, pt in enumerate(ser.points):
             pt.format.fill.solid()
             co = (
-                RED
-                if i == max(0, c.focus)
-                else (gray(65 + round(160 * i / (c.n - 1))) if k == "mix" else "B9B9B9")
+                PALETTE["focus"][0]
+                if i == c.focus
+                else (swatch(i, c.focus)[0] if k == "mix" else CHART_BAR_DEFAULT)
             )
             if k == "waterfall":
-                co = RED if vals[i] < 0 else "ACACAC" if i in (0, c.n - 1) else "DADADA"
+                co = CHART_WF_NEG if vals[i] < 0 else CHART_WF_TOTAL if i in (0, c.n - 1) else CHART_WF_POS
             pt.format.fill.fore_color.rgb = RGBColor.from_string(co)
             pt.format.line.fill.background()
     if k == "mix":
@@ -258,20 +259,32 @@ def plot(c, k, vals):
     if k == "mix":
         c.text(177, 278, 217, f"{sum(vals):g}", 30, INK, True, "c")
         c.text(195, 318, 181, c.d["unit"], 14, BODY, False, "c")
-    rule(c, 557, 135, 356, INK, 1.1)
-    c.text(558, 113, 350, "单位 · " + c.d["unit"], 13, BODY, True, "r")
+    rule(c, 557, 130, 356, INK, 1.1)
+    c.text(558, 108, 350, "单位 · " + c.d["unit"], 13, BODY, True, "r")
     for i, (a, b) in enumerate(c.items):
-        step = 333 / c.n
-        y = 136 + (i + 0.5) * step
+        step = 354 / c.n
+        y = 132 + (i + 0.5) * step
         if i:
             rule(c, 556, y - step / 2, 355)
         if k == "mix":
-            c.dot(568, y, 5, RED if i == max(0, c.focus) else gray(65 + round(160 * i / (c.n - 1))))
+            c.dot(568, y, 5, PALETTE["focus"][0] if i == c.focus else swatch(i, c.focus)[0])
+        elif c.d.get("symbols") and step >= 50:
+            c.icon(
+                c.d["symbols"][i],
+                570,
+                y,
+                size=16,
+                color=swatch(i, c.focus)[0],
+                badge="soft",
+                focus=i == c.focus,
+            )
         if step < 50:
             c.text(563, y, 105, a, 14, INK, True)
             c.text(670, y, 125, b, 12, BODY)
         else:
-            c.block(i, 583, y, 195, size=16, body=13, limit=1)
+            tx = 596 if (c.d.get("symbols") and k != "mix") else 583
+            tw = 186 if (c.d.get("symbols") and k != "mix") else 195
+            c.block(i, tx, y, tw, size=15 if c.n >= 6 else 16, body=12 if c.n >= 6 else 13, limit=1)
         text = f"{vals[i]:g}"
         if k == "waterfall" and 0 < i < c.n - 1:
             text = f"{vals[i]:+g}"
@@ -315,10 +328,22 @@ def display(c, k):
         plot(c, k, vals)
     elif k == "metric":
         x = 480 if n == 1 else 243
+        if c.d.get("symbols"):
+            c.icon(c.d["symbols"][0], x, 148, size=24, color=PALETTE["focus"][0], badge="soft", focus=True)
         c.text(x - 208, 230, 416, f"{vals[0]:g}" + unit, 69, RED, True, "c")
         label(c, 0, x, 346, 386, 21, 16, 3)
         for i in range(1, n):
             y = 295 + (i - n / 2) * min(90, 347 / (n - 1))
+            if c.d.get("symbols"):
+                c.icon(
+                    c.d["symbols"][i],
+                    456,
+                    y,
+                    size=16,
+                    color=swatch(i, c.focus)[0],
+                    badge="soft",
+                    focus=i == c.focus,
+                )
             c.block(i, 477, y, 272, size=17, body=13, limit=2)
             c.text(746, y, 168, f"{vals[i]:g}" + unit, 20, INK, True, "r")
             if i > 1:

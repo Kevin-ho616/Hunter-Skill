@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 
 from native_catalog import CATALOG, GROUPS, required
 from native_diagrams import add_diagram, build, new_deck, plan
+from native_drawing import APPROVED_CHROMATIC
 from pptx import Presentation
 
 
@@ -77,7 +78,7 @@ class CatalogTest(unittest.TestCase):
                 ids = root.xpath(".//p:cNvPr/@id")
                 self.assertEqual(len(ids), len(set(ids)))
                 for col in root.xpath(".//a:srgbClr/@val"):
-                    self.assertTrue(col in {"00C560", "00823E"} or col[:2] == col[2:4] == col[4:6], col)
+                    self.assertTrue(col in APPROVED_CHROMATIC or col[:2] == col[2:4] == col[4:6], col)
                 p.pop("layout")
                 p["intent"] = s.intent
                 self.assertEqual(CATALOG[plan(p)].intent, s.intent)

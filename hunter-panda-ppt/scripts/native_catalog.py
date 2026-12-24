@@ -367,7 +367,7 @@ def options(d):
             "list": "实物"
             if d.get("icons")
             else "图标"
-            if d.get("symbols")
+            if d.get("symbols") and 2 <= n <= 5
             else "强调"
             if d.get("focus") and 2 <= n <= 6
             else "检索"

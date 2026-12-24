@@ -2,7 +2,7 @@
 
 from math import atan2, ceil, cos, degrees, pi, sin
 
-from native_drawing import BODY, INK, RED, WHITE, arc, point
+from native_drawing import BODY, DARK, INK, PALETTE, RED, WHITE, arc, point, swatch
 from native_infographics import RIM, hub, icon, ticks
 
 LINE = "CECECE"
@@ -17,8 +17,12 @@ def num(i):
     return f"{i + 1:02d}"
 
 
+def tone(c, i):
+    return swatch(i, c.focus)
+
+
 def color(c, i):
-    return RED if i == max(0, c.focus) else INK
+    return tone(c, i)[0]
 
 
 def at(i, n, start, stop):
@@ -27,8 +31,12 @@ def at(i, n, start, stop):
 
 def number(c, i, x, y, r=17, filled=True):
     col = color(c, i)
-    c.dot(x, y, r, RED if col == RED and filled else WHITE, col, 1.4)
-    c.text(x - r, y, 2 * r, num(i), r * 0.77, WHITE if col == RED and filled else col, True, "c")
+    if c.d.get("symbols"):
+        c.dot(x, y, r, WHITE, col, 1.5)
+        c.icon(c.d["symbols"][i], x, y, size=r * 1.05, color=col, badge="none", focus=i == c.focus)
+        return
+    c.dot(x, y, r, col if filled else WHITE, col, 1.4)
+    c.text(x - r, y, 2 * r, num(i), r * 0.77, WHITE if filled else col, True, "c")
 
 
 def arrow(c, x, y, deg=0, size=7, col=RED):
@@ -81,7 +89,18 @@ def label(c, i, x, y, w, size=18, body=14, limit=2):
 def guide(c, i, x, y, w, sz=16):
     a, b = c.items[i]
     with c.group(a):
-        c.text(x, y, 38, num(i), sz, color(c, i), True)
+        if c.d.get("symbols"):
+            c.icon(
+                c.d["symbols"][i],
+                x + 17,
+                y,
+                size=min(18, sz * 1.05),
+                color=color(c, i),
+                badge="soft",
+                focus=i == c.focus,
+            )
+        else:
+            c.text(x, y, 38, num(i), sz, color(c, i), True)
         c.block(i, x + 46, y, w - 46, size=sz, body=13)
 
 
@@ -202,9 +221,9 @@ def agenda(c, k):
                 c.poly(
                     "折页",
                     [(a, t), (b, t + v), (b, u + v), (a, u)],
-                    ("FFFFFF", "CECECE") if i % 2 else ("DEDEDE", "F9F9F9"),
-                    "D0D0D0",
-                    0.6,
+                    tone(c, i)[3],
+                    WHITE,
+                    0.9,
                 )
                 c.line([(a, t), (b, t + v)], color(c, i), 5 if i == sel else 1.2)
                 c.text(a + 4, 251, w - 8, num(i), 57, color(c, i), True, "c")
@@ -216,7 +235,7 @@ def agenda(c, k):
         for i in range(n):
             a = -174 + 168 * (i + 0.5) / n
             lo, hi = a - 82 / n, a + 82 / n
-            c.poly("拱段", arc(x, y, 220, lo, hi, 194) + arc(x, y, 142, hi, lo, 117), SOFT, angle=a)
+            c.poly("拱段", arc(x, y, 220, lo, hi, 194) + arc(x, y, 142, hi, lo, 117), tone(c, i)[3], WHITE, 1.0, angle=a)
             u, v = point(0, 0, 1, a)
             c.text(x + u * 180 - 31, y + v * 156, 62, num(i), 24, color(c, i), True, "c")
             c.line(arc(x, y, 225, lo, hi, 199), color(c, i), 3 if i == sel else 1)
@@ -266,7 +285,7 @@ def agenda(c, k):
                 c.poly(
                     "垂签",
                     [(x - ww / 2, 124), (x + ww / 2, 124), (x + ww / 2, 315), (x, 285), (x - ww / 2, 315)],
-                    ("DEDEDE", "FAFAFA", "D6D6D6"),
+                    tone(c, i)[3],
                     angle=90,
                 )
                 c.poly("回折", [(x + ww / 2, 124), (x + ww / 2 + 17, 142), (x + ww / 2, 142)], color(c, i))
@@ -309,7 +328,10 @@ def listing(c, k):
         for h, i in enumerate(ids):
             y = at(h, len(ids), 165, 426)
             c.line([(421, 295), (465, 295, 466, y, 519, y)], LINE, 1.5)
-            c.dot(519, y, 4, RED)
+            if c.d.get("symbols"):
+                c.icon(c.d["symbols"][i], 512, y, size=17, color=color(c, i), badge="ring", focus=i == c.focus)
+            else:
+                c.dot(519, y, 4, color(c, i))
             c.block(i, 536, y, 366, size=18, body=14)
     elif k in ("hive", "rosette"):
         x, y = 480, 299
@@ -324,16 +346,16 @@ def listing(c, k):
             u, v = point(x, y, 116, deg)
             if k == "hive":
                 rr = 60 if m > 1 else 65
-                c.poly("蜂窝", [point(u, v, rr, z * 60 + 30) for z in range(6)], SOFT, WHITE, 1.2, deg)
+                c.poly("蜂窝", [point(u, v, rr, z * 60 + 30) for z in range(6)], tone(c, i)[3], WHITE, 1.4, deg)
             else:
                 a0 = 168 / m
                 c.poly(
                     "扇叶",
                     arc(x, y, 160, deg - a0 * 0.45, deg + a0 * 0.45)
                     + arc(x, y, 57, deg + a0 * 0.33, deg - a0 * 0.33),
-                    FOLD,
+                    tone(c, i)[3],
                     WHITE,
-                    1,
+                    1.2,
                     deg,
                 )
             c.text(u - 29, v, 58, num(i), 23, color(c, i), True, "c")
@@ -351,8 +373,13 @@ def listing(c, k):
         for i, x, w in cols(c):
             with c.group(c.items[i][0]):
                 if k == "spread":
-                    c.text(x - w / 2, 212, w, num(i), 78, color(c, i), True, "c")
-                    underline(c, i, x - w * 0.38, 281, w * 0.76)
+                    if c.d.get("symbols"):
+                        c.icon(c.d["symbols"][i], x, 208, size=34, color=color(c, i), badge="soft", focus=i == c.focus)
+                        rule(c, x - w * 0.36, 281, w * 0.72)
+                        rule(c, x - 18, 281, 36, color(c, i), 2.5)
+                    else:
+                        c.text(x - w / 2, 212, w, num(i), 78, color(c, i), True, "c")
+                        underline(c, i, x - w * 0.38, 281, w * 0.76)
                     label(c, i, x, 365, w - 32, 22, 15, 3)
                 else:
                     if k == "badges":
@@ -400,7 +427,9 @@ def listing(c, k):
             y = 297 + (i - (n - 1) / 2) * h
             if i % 2 == 0:
                 c.shape("隔行", 41, y - h * 0.49, 877, h * 0.98, FAINT)
-            c.text(53, y, 62, num(i), 16, color(c, i), True)
+            c.text(53, y, 44, num(i), 16, color(c, i), True)
+            if c.d.get("symbols"):
+                c.icon(c.d["symbols"][i], 103, y, size=min(16, h * 0.44), color=color(c, i), badge="none", focus=i == c.focus)
             c.text(127, y, 212, a, 15, INK, True)
             c.text(350, y, 554, b, 14, BODY)
 
@@ -414,8 +443,8 @@ def flow(c, k):
     if k == "stations":
         for i, x, w in cols(c):
             with c.group(c.items[i][0]):
-                tooth(c, x - w / 2 + 2, 266, w - 5, 83, FOLD)
-                c.text(x - w / 2 + 17, 266, w - 34, c.items[i][0], 17, color(c, i), True, "c")
+                tooth(c, x - w / 2 + 2, 266, w - 5, 83, tone(c, i)[3])
+                c.text(x - w / 2 + 17, 266, w - 34, c.items[i][0], 17, tone(c, i)[1], True, "c")
                 c.line([(x, 191), (x, 225)], color(c, i), 1)
                 number(c, i, x, 171, 19)
                 c.text(x - w / 2 + 7, 360, w - 14, c.items[i][1], 15, BODY, False, "c", 3)
@@ -427,8 +456,11 @@ def flow(c, k):
             x = at(i, n, 123, 837)
             t = -1 if not i % 2 else 1
             c.line([(x, 294), (x, 294 + t * 69)], ASH, 1)
-            c.dot(x, 294, 9, WHITE, color(c, i), 2)
-            c.dot(x, 294, 4, color(c, i))
+            if c.d.get("symbols"):
+                c.icon(c.d["symbols"][i], x, 294, size=17, color=color(c, i), badge="ring", focus=i == c.focus)
+            else:
+                c.dot(x, 294, 9, WHITE, color(c, i), 2)
+                c.dot(x, 294, 4, color(c, i))
             c.text(x - 70, 294 - t * 31, 140, c.d["tags"][i], 15, color(c, i), True, "c")
             label(c, i, x, 294 + t * 117, 162, 18, 14)
     elif k == "lanes":
@@ -496,8 +528,8 @@ def flow(c, k):
                     [(x - w / 2 - 15, prev), (x - w / 2, prev), (x - w / 2, y), (x - w / 2 + 16, y)], ASH, 1.4
                 )
                 arrow(c, x - w / 2, (prev + y) / 2, -90, 6)
-            tooth(c, x - w / 2 + 4, y, w - 8, 44, SOFT)
-            c.text(x - 45, y, 90, num(i), 19, color(c, i), True, "c")
+            tooth(c, x - w / 2 + 4, y, w - 8, 44, tone(c, i)[3])
+            c.text(x - 45, y, 90, num(i), 19, tone(c, i)[1], True, "c")
             label(c, i, x, y - 61, w - 7, 17, 13)
             c.line([(x, y + 26), (x, 465)], LINE, 0.8)
             c.dot(x, 465, 3, color(c, i))
@@ -628,11 +660,11 @@ def cycle(c, k):
                         point(x, y, 59, a + 56),
                         point(x, y, 123, a + 29),
                     ]
-                    c.poly("回转叶", blade, FOLD, WHITE, 1.8, a + 35)
+                    c.poly("回转叶", blade, tone(c, i)[3], WHITE, 1.8, a + 35)
                     c.line(arc(x, y, 173, a + 4, b - 7), color(c, i), 2.7)
                     arrow(c, *point(x, y, 173, b - 8), b + 82, 7, color(c, i))
                     u, v = point(x, y, 137, a + step * 0.62)
-                    c.text(u - 26, v, 52, num(i), 21, color(c, i), True, "c")
+                    c.text(u - 26, v, 52, num(i), 21, tone(c, i)[1], True, "c")
                 else:
                     c.line(arc(x, y, 139, a, b), LINE, 13)
                     c.line(arc(x, y, 139, a, b), ASH, 1)

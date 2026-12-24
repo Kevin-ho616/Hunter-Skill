@@ -18,6 +18,37 @@ EDGE, PALE, WHITE = "BCBCBC", "F1F1F1", "FFFFFF"
 GLASS = ("FAFAFA", "E5E5E5", "C8C8C8")
 STEEL = ("BCBCBC", "FAFAFA", "E5E5E5", "A0A0A0")
 
+# Hunter Panda Brand Chromatic Palette: (vivid, deep, pale, face_grad, bevel_grad)
+PALETTE = {
+    "focus": ("00A854", "007036", "ECFBF3", ("EFFCF5", "B8F0D2", "63D99B"), ("1D8E52", "5AC48A", "0E6B3A")),
+    "blue": ("1890FF", "0E5CAD", "EAF4FF", ("EDF6FF", "BDE0FF", "6CB8FF"), ("287AD0", "6FB2F2", "1358A1")),
+    "orange": ("F27B18", "A84D06", "FFF3E8", ("FFF5EC", "FFD7B3", "FFA95E"), ("CC6D1B", "F2A45E", "994B0A")),
+    "teal": ("129E94", "0B6B64", "E6F8F6", ("EAF9F8", "B6EBE6", "67D1C7"), ("1D867E", "62C2B9", "0F5E58")),
+    "indigo": ("5066C6", "2F408C", "EEF1FC", ("F1F3FD", "CBD3F7", "8E9FE9"), ("4C5DA8", "8E9CD8", "344282")),
+    "gold": ("D69800", "8C6200", "FEF8E4", ("FFF9E8", "FAE5A2", "EFC956"), ("B88918", "E4BF5A", "8C660C")),
+}
+NON_FOCUS_SERIES = ("blue", "orange", "teal", "indigo", "gold")
+FULL_SERIES = ("focus", "blue", "orange", "teal", "indigo", "gold")
+TINT_BY_VIVID = {v[0]: v[2] for v in PALETTE.values()}
+CHART_BAR_DEFAULT = "4AA8FF"
+CHART_WF_POS, CHART_WF_NEG, CHART_WF_TOTAL = "00A854", "E5484D", "4E6E8E"
+APPROVED_CHROMATIC = {
+    c[:6]
+    for entry in PALETTE.values()
+    for item in entry
+    for c in (item if isinstance(item, tuple) else (item,))
+} | {"00C560", "00823E", "4AA8FF", "E5484D", "4E6E8E", "DCEBF8"}
+
+
+def swatch(i, focus=-1):
+    """Return (vivid, deep, pale, face_grad, bevel_grad) in Hunter Panda's chromatic system."""
+    if focus >= 0:
+        if i == focus:
+            return PALETTE["focus"]
+        slot = i - 1 if i > focus else i
+        return PALETTE[NON_FOCUS_SERIES[slot % len(NON_FOCUS_SERIES)]]
+    return PALETTE[FULL_SERIES[i % len(FULL_SERIES)]]
+
 
 def sub(node, tag, **attrs):
     item = OxmlElement("a:" + tag)
@@ -109,11 +140,13 @@ def typeset(tf, rows, size, color=INK, bold=False, align="l"):
     tf.word_wrap = False
     tf.auto_size = MSO_AUTO_SIZE.NONE
     tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    gap = round(size * 0.25, 1)
     for i, row in enumerate(rows):
         p = tf.add_paragraph() if i else tf.paragraphs[0]
         p.alignment = {"l": PP_ALIGN.LEFT, "c": PP_ALIGN.CENTER, "r": PP_ALIGN.RIGHT}[align]
-        p.space_before = p.space_after = Pt(0)
-        p.line_spacing = 1.02
+        p.space_before = Pt(0)
+        p.space_after = Pt(gap if i < len(rows) - 1 else 0)
+        p.line_spacing = 1.36
         pr = p._p.get_or_add_pPr()
         pr.set("marL", "0")
         pr.set("indent", "0")
@@ -218,6 +251,52 @@ class Canvas:
 
     def line(self, coords, color=EDGE, sw=1, name="引线"):
         return self.path(name, coords, None, color, sw)
+
+    def icon(self, name, x, y, size=22, color=DARK, sw=None, badge="none", accent=RED, focus=False, tint=None):
+        """Draw a native DrawingML vector icon centered at (x, y) in points."""
+        stroke_col = PALETTE["focus"][0] if focus else color
+        stroke_w = sw if sw is not None else max(1.1, round(size * 0.082, 2))
+        r_badge = size * 0.82
+        soft_bg = tint or TINT_BY_VIVID.get(stroke_col, PALE)
+        ring_col = stroke_col if stroke_col in TINT_BY_VIVID else (PALETTE["focus"][0] if focus else EDGE)
+        builtin_keys = {
+            "target", "image", "judge", "archive", "search", "record",
+            "user", "ruler", "settings", "layers", "chip", "check",
+        }
+
+        def _glyph(g_pt):
+            if name in builtin_keys:
+                from native_infographics import icon as builtin_icon
+
+                builtin_icon(self, name, x, y, g_pt * 0.52, stroke_col, PALETTE["focus"][0] if focus else stroke_col)
+            else:
+                from native_icons import draw_icon
+
+                pt_to_cm = 2.54 / 72.0
+                draw_icon(
+                    self.slide,
+                    name,
+                    (x - g_pt / 2.0) * pt_to_cm,
+                    (y - g_pt / 2.0) * pt_to_cm,
+                    size_cm=g_pt * pt_to_cm,
+                    color=stroke_col,
+                    stroke_pt=stroke_w,
+                )
+
+        if badge == "none":
+            _glyph(size)
+            return
+        with self.group(f"图标锚点 · {name}"):
+            if badge == "soft":
+                self.dot(
+                    x, y, r_badge, soft_bg,
+                    stroke_col if (focus or stroke_col in TINT_BY_VIVID) else None,
+                    1.35 if focus else (0.75 if stroke_col in TINT_BY_VIVID else 0),
+                    name="图标衬底",
+                )
+            elif badge == "ring":
+                self.dot(x, y, r_badge, WHITE, ring_col, 1.5 if focus else 1.15, name="图标细环")
+            _glyph(size * 0.9)
 
     def connector(self, start, end, arrow=True):
         s = self.shapes.add_connector(MSO_CONNECTOR.ELBOW, 0, 0, 0, 0)

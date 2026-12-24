@@ -13,6 +13,36 @@
 
 [七页版式样张](../assets/layout-color-examples.pptx)第 2 页以三列等宽图窗（`372 × 246 px`，以 `1280 × 720` 画布计，含底部浅色图注带）并列呈现门店获客、简历派单与电子签约三端界面，原图完整嵌入 PPTX，支持二次调整裁切。
 
+## 去 HTML 网页感与原生矢量图标引领规范
+
+制作演示页时，**严禁套用 HTML/Tailwind 网页后台卡片风格**（大圆角边框套多张小圆角卡、满屏 `border-left` 彩条与胶囊标签、大块深绿渐变横幅及密集 10 pt 小字墙）。请对照下表回归纯正 PowerPoint 商业咨询演示语言（参考 [九种页面效果](visual-patterns-preview.jpg)）：
+
+| 反模式（网页 / AI 模板感） | 正解（原生 PPT 高级留白 + 图标引领） |
+| --- | --- |
+| 图表或表格外再包一层大圆角描边盒 | 图表与原生表格**直接落于纯白画布**，仅在必要洞察栏用一块无边框极浅云灰 `#F5F6F9` 承托 |
+| 每个并列要点都装进圆角白卡 + 左侧彩条 + 顶部胶囊 | 纯白底直排 2–4 列，每列以 `native_icons.py` **线性矢量图标（0.70–0.85 cm）+ 粗体小标题 + 极细 0.75 pt 水平/垂直分割线**清晰分块 |
+| 大面积深绿渐变实心横幅配白字 | 以淡竹青 `#ECFBF3` 浅底 + `#00C560` 细边线/顶条 + 墨黑 `#1A1A1A` 粗体字聚焦（仅小圆章或极小核心节点用实心绿） |
+| 单页 600–700 字、10 pt 密排长句 | 单页精炼至 **`160–360` 字**，正文 **`12.5–14.5 pt`**，留出 **`30%–45%`** 干净纯白负空间，详情入讲者备注 |
+
+### 原生矢量图标快捷调用（`scripts/native_icons.py`）
+
+内置引擎直接把随包 `ppt-master/templates/icons/tabler-outline`（5,138 枚）转为**单个 100% 原生可编辑 DrawingML `<a:custGeom>` 形状**，无 PNG 栅格、无 HTML 依赖：
+
+```python
+import native_icons as ni
+
+# 1. 纯白画布无框图标+标题引领（推荐用于分栏、支柱、要点分块）
+ni.draw_icon_heading(slide, "shield", x_cm=1.43, y_cm=3.20, w_cm=9.2,
+                     title="政务信用与合规风控", font_pt=16.0, icon_color="00823E", icon_cm=0.72)
+
+# 2. 原生浅底圆章图标（推荐用于产业链节点、流程步骤、架构模块与飞轮）
+ni.draw_icon_badge(slide, "cloud_computing", cx_cm=4.20, cy_cm=5.00,
+                   badge_cm=1.18, bg="ECFBF3", color="00823E", stroke_pt=1.8)
+
+# 3. 裸线性矢量图标（嵌入表格行头、原生架构层或图表旁注）
+ni.draw_icon(slide, "api", x_cm=2.0, y_cm=4.0, size_cm=0.68, color="1890FF", stroke_pt=1.75)
+```
+
 ## 色彩、图标和字级各承担什么
 
 | 元素 | 在 Hunter Panda PPT 浅色内页里的用法 |

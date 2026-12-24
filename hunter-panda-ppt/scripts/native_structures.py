@@ -25,7 +25,9 @@ from native_compositions import (
     num,
     point,
     rule,
+    tone,
 )
+from native_drawing import PALETTE
 
 
 def branches(c, k):
@@ -125,17 +127,21 @@ def levels(c, k):
             x = 480 + w * (i - (m - 1) / 2)
             top = 235 if house else 135
             if house:
-                c.shape("立柱", x - w * 0.4, top + 9, w * 0.8, 131, ("E1E1E1", "FFFFFF", "E1E1E1"))
+                c.shape("立柱", x - w * 0.4, top + 9, w * 0.8, 131, tone(c, j)[3])
                 for dy in [top, top + 138]:
-                    c.shape("端面", x - w * 0.45, dy, w * 0.9, 8, "CACACA")
-                label(c, j, x, 310, w * 0.77, 17, 13)
+                    c.shape("端面", x - w * 0.45, dy, w * 0.9, 8, tone(c, j)[0])
+                if c.d.get("symbols"):
+                    c.icon(c.d["symbols"][j], x, top + 30, size=18, color=color(c, j), badge="ring", focus=j == c.focus)
+                    label(c, j, x, 326, w * 0.77, 17, 13)
+                else:
+                    label(c, j, x, 310, w * 0.77, 17, 13)
             else:
                 badge(c, j, x, top + 42, 28)
                 label(c, j, x, top + 135, w - 18, 18, 14, 3)
                 c.line([(x, top + 192), (x, 390)], ASH, 1.1)
                 c.dot(x, 385, 4, RED)
-        c.poly("底座", [(53, 394), (907, 394), (921, 475), (39, 475)], SOFT, angle=90)
-        rule(c, 53, 393, 854, RED if not house else INK, 2)
+        c.poly("底座", [(53, 394), (907, 394), (921, 475), (39, 475)], PALETTE["blue"][3], angle=90)
+        rule(c, 53, 393, 854, RED if not house else PALETTE["blue"][0], 2.2)
         label(c, n - 1, 480, 434, 802, 19, 14, 1)
         return
     if k == "nest":
@@ -188,14 +194,25 @@ def levels(c, k):
                     c.poly(
                         "层带",
                         [(49, y - h * 0.45), (911, y - h * 0.45), (911, y + h * 0.45), (49, y + h * 0.45)],
-                        ("EDEDED", "FFFFFF"),
+                        (tone(c, i)[2], WHITE),
                     )
                     c.poly(
                         "层签",
                         [(48, y - h * 0.45), (147, y - h * 0.45), (126, y + h * 0.45), (48, y + h * 0.45)],
-                        SOFT,
+                        tone(c, i)[3],
                     )
-                    c.text(54, y, 76, num(i), 21, color(c, i), True, "c")
+                    if c.d.get("symbols"):
+                        c.icon(
+                            c.d["symbols"][i],
+                            90,
+                            y,
+                            size=min(20, h * 0.38),
+                            color=color(c, i),
+                            badge="ring",
+                            focus=i == c.focus,
+                        )
+                    else:
+                        c.text(54, y, 76, num(i), 21, tone(c, i)[1], True, "c")
                     c.text(166, y, 218, a, 18, INK, True)
                     c.text(399, y, 506, b, 15, BODY, limit=2)
                 else:
@@ -246,10 +263,12 @@ def relation(c, k):
                 c.poly(
                     "比较区",
                     [(x - 196 * s, 135), (x + 209 * s, 135), (x + 159 * s, 449), (x - 196 * s, 449)],
-                    ("FAFAFA", "E9E9E9"),
+                    (WHITE, tone(c, i)[2]),
                     angle=i * 180,
                 )
                 c.line([(x + 209 * s, 135), (x + 159 * s, 449)], color(c, i), 3)
+                if c.d.get("symbols"):
+                    c.icon(c.d["symbols"][i], x, 174, size=24, color=color(c, i), badge="ring", focus=i == c.focus)
                 label(c, i, x, 294, 316, 26, 17, 4)
         if k == "versus":
             c.text(431, 295, 98, "VS", 29, RED, True, "c")
@@ -462,9 +481,20 @@ def pyramid(c, k):
                 start = x + ww * 0.8
             elif k == "terrace":
                 ww = 170 + 210 * i / (n - 1)
-                c.shape("阶面", 53, top, ww, step * 0.90, SOFT, angle=12)
+                c.shape("阶面", 53, top, ww, step * 0.90, tone(c, i)[3], angle=12)
                 c.shape("侧线", 53, top, 5, step * 0.9, color(c, i))
-                c.text(71, y, 131, num(i), 25, color(c, i), True)
+                if c.d.get("symbols"):
+                    c.icon(
+                        c.d["symbols"][i],
+                        92,
+                        y,
+                        size=min(20, step * 0.42),
+                        color=color(c, i),
+                        badge="ring",
+                        focus=i == c.focus,
+                    )
+                else:
+                    c.text(71, y, 131, num(i), 25, tone(c, i)[1], True)
                 start = 38 + ww
             elif k == "volume":
                 rr = 201 * values[i] / values[0]
