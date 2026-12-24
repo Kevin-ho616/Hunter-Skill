@@ -1,0 +1,39 @@
+{
+  "name": "丸子羊拜年",
+  "intro": "爱炸毛又爱翻白眼的奶油丸子羊戴着小红围巾来给你拜大年啦！羊年大吉、抢红包、干饭斗图一套搞定，祝你新的一年喜气羊羊、好运绵绵！",
+  "copyright": "原创设计",
+  "reward_line": "请丸子羊吃颗小糖葫芦吧",
+  "master_character": "02_Master_Character/master.jpg",
+  "grid": {
+    "cols": 5,
+    "rows": 5,
+    "cell_px": 600
+  },
+  "typography": {
+    "color_hex": "#DA2A26",
+    "outline_hex": "#FFFFFF",
+    "font_preference": ["Yuanti SC Bold", "Wawati SC Regular", "Hiragino Sans GB W6"]
+  },
+  "animation": {
+    "frames": 18,
+    "fps": 15,
+    "wechat_max_kb": 500,
+    "alpha_threshold": 118
+  },
+  "raw_batches": [
+    {"file": "03_Raw_Batches/batch1_01_04.jpg", "layout": "2x2", "ids": [1, 2, 3, 4]},
+    {"file": "03_Raw_Batches/batch2_05_08.jpg", "layout": "2x2", "ids": [5, 6, 7, 8]},
+    {"file": "03_Raw_Batches/batch3_09_12.jpg", "layout": "2x2", "ids": [9, 10, 11, 12]},
+    {"file": "03_Raw_Batches/batch4_13_16.jpg", "layout": "2x2", "ids": [13, 14, 15, 16]},
+    {"file": "03_Raw_Batches/batch5_17_20.jpg", "layout": "2x2", "ids": [17, 18, 19, 20]},
+    {"file": "03_Raw_Batches/batch6_21_24.jpg", "layout": "2x2", "ids": [21, 22, 23, 24]},
+    {"file": "03_Raw_Batches/batch7_25.jpg",    "layout": "1x1", "ids": [25]}
+  ],
+  "submit_ids": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25],
+  "stickers": [
+    {"id": 1, "word": "羊年大吉", "caption": "羊年大吉", "tilt": -2.2, "motion": "jump_lantern"},
+    {"id": 2, "word": "给您拜年", "caption": "给您拜年", "tilt":  1.8, "motion": "bow_greet"},
+    {"id": 3, "word": "喜气羊羊", "caption": "喜气羊羊", "tilt": -1.8, "motion": "cool_groove"},
+    {"id": 4, "word": "新春快乐", "caption": "新春快乐", "tilt":  2.0, "motion": "popper_confetti"}
+  ]
+}
