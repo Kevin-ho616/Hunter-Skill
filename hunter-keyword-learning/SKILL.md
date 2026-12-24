@@ -1,9 +1,9 @@
 ---
-name: keyword-learning
+name: hunter-keyword-learning
 description: Use when the user wants to quickly enter, map, systematically learn, compare, practice, or deeply understand an unfamiliar domain, concept, technology, theory, profession, or body of knowledge through an adaptive domain atlas, prerequisite and causal models, mechanism-level explanations, worked examples, and transfer-based mastery checks.
 ---
 
-# Keyword Learning
+# Hunter Keyword Learning · 关键词学习
 
 ## 每次调用前检查更新
 

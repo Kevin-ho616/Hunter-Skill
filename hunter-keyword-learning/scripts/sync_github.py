@@ -15,12 +15,12 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "Kevin-ho616/Hunter-Skill"
 BRANCH = "main"
-DIRECTORY = "miao-zhang-shao"
-NAME = "miao-zhang-shao"
+DIRECTORY = "hunter-keyword-learning"
+NAME = "hunter-keyword-learning"
 PRIVATE = False
 STATE = ".github-sync-base"
 SCRIPT = "scripts/sync_github.py"
-REQUIRED = {"SKILL.md", SCRIPT, "agents/openai.yaml"}
+REQUIRED = {"SKILL.md", SCRIPT, "README.md", "agents/openai.yaml"}
 
 
 def api(path):
@@ -94,8 +94,6 @@ def validate(stage, files):
     for key in REQUIRED:
         if key.endswith(".md"):
             for link in re.findall(r"\]\(([^):# ]+)(?:#[^)]*)?\)", read(key)):
-                if Path(link).is_absolute():
-                    continue
                 rel = (Path(key).parent / link).as_posix()
                 check(rel in files and ((stage / rel).is_file() or local(rel).is_file()), f"引用缺失 {rel}")
     if "agents/openai.yaml" in REQUIRED:

@@ -1,9 +1,9 @@
 ---
-name: miao-zhang-shao
+name: hunter-miao-zhang-shao
 description: "喵掌勺：策划、制作和修改黑白英短猫做菜的搞笑短片，联动 LibTV 完成定帧、视频生成、剪辑配乐、交付及品牌封面。适用于指定菜品、从食材到成菜的猫咪美食喜剧，也可只拆解参考片或制作其封面。"
 ---
 
-# 喵掌勺
+# Hunter Miao Zhang Shao · 喵掌勺
 
 ## 每次调用前检查更新
 

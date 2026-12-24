@@ -17,9 +17,9 @@ npx -y skills@latest add Kevin-ho616/Hunter-Skill --skill hunter-font-design -g 
 - [Hunter Panda PPT · 小熊美家演示文稿](hunter-panda-ppt/README.md)：面向北京小熊美家科技有限公司（熊猫系统）的原生可编辑 PowerPoint 技能，内置竹青绿浅色 VI 母版、63 页可视化版式索引、十类 120 种原生主图、2.5D/3D 逻辑架构图引擎及微软雅黑真机度量终检门禁。
 - [猎人字体设计 · Hunter Font Design](hunter-font-design/README.md)：确认需求与风格后，先出 A/B/C 参考图选样，再做设计规则、网格控制字、全字符光学审校、工程验收、字体封装、离线试排与技术字样册；宣传海报按需制作。
 - [猎人分镜提示词 · Hunter Storyboard](hunter-storyboard/README.md)：面向长时长多镜头音画同步 AI 视频（15s–60s）的高密度逐秒分镜提示词技能，支持多模态 `@` 参考锁定与纯文生零参考双模式，覆盖 8 大题材剧本库、4 套 45 秒标杆示例，并内置零依赖 Python 时间轴与语速校验脚本。
-- [喵掌勺 · miao-zhang-shao](miao-zhang-shao/SKILL.md)：黑白英短猫美食喜剧，从菜品策划、LibTV 视频制作到品牌封面。
-- [歌词写作 · lyric-writing](lyric-writing/SKILL.md) 支持中文原创歌词创作、修改、评析和教学，覆盖段落结构、押韵与可唱性。
-- [关键词学习 · keyword-learning](keyword-learning/README.md) 用关键词图谱建立领域认知，通过练习和迁移测试检验理解。附带生成 Markdown 学习工作区的 Python 脚本。
+- [喵掌勺 · Hunter Miao Zhang Shao](hunter-miao-zhang-shao/SKILL.md)：黑白英短猫美食喜剧，从菜品策划、LibTV 视频制作到品牌封面。
+- [歌词写作 · Hunter Lyric Writing](hunter-lyric-writing/SKILL.md)：支持中文原创歌词创作、修改、评析和教学，覆盖段落结构、押韵与可唱性。
+- [关键词学习 · Hunter Keyword Learning](hunter-keyword-learning/README.md)：用关键词图谱建立领域认知，通过练习和迁移测试检验理解。附带生成 Markdown 学习工作区的 Python 脚本。
 
 ## 自动更新
 
@@ -35,7 +35,7 @@ npx -y skills@latest add Kevin-ho616/Hunter-Skill --skill hunter-font-design -g 
 
 - 视频制作依赖可用的 LibTV 连接及相应模型权限；封面制作依赖图像生成工具。
 - 完整封面流程还依赖单独安装的 `video-cover-design` Skill。本仓库原样保存本地源文件，其中指向该依赖的链接是作者本机绝对路径；在其他环境中使用时，需按实际安装位置解析。
-- 裁切检查脚本需要 Python 3 和 Pillow。可在 `miao-zhang-shao/` 目录运行 `python3 scripts/test_crop_cover.py` 检查裁切几何、像素保留和防覆盖行为。
+- 裁切检查脚本需要 Python 3 和 Pillow。可在 `hunter-miao-zhang-shao/` 目录运行 `python3 scripts/test_crop_cover.py` 检查裁切几何、像素保留和防覆盖行为。
 
 ### 产品手册分层排版
 

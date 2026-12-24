@@ -1,11 +1,11 @@
-# Keyword Learning Skill
+# Hunter Keyword Learning · 关键词学习
 
 通过“快速定向 -> 宽关键词全景 -> 厚到薄压缩 -> 深度概念卡 -> 支架渐隐练习 -> 迁移测试”系统进入陌生领域。Skill 先给领域故事、骨架和贯穿案例，再按领域镜头建立窄概念 25-50 词或宽领域 60-120 词的知识版图，必要时扩到 80-150 词。
 
 ## 包含内容
 
 ```text
-keyword-learning/
+hunter-keyword-learning/
 ├── SKILL.md
 ├── README.md
 ├── agents/
@@ -20,18 +20,24 @@ keyword-learning/
 
 ## 安装
 
-将整个 `keyword-learning` 文件夹复制到 Codex Skills 目录：
+可通过 Skills CLI 一键全局安装：
 
-```text
-~/.codex/skills/keyword-learning/
+```bash
+npx -y skills@latest add Kevin-ho616/Hunter-Skill --skill hunter-keyword-learning -g -y
 ```
 
-重新加载 Codex 后，可以显式使用 `$keyword-learning`；配置也允许 Codex 在相关学习请求中自动选择本 Skill。
+或从 GitHub 的 `hunter-keyword-learning/` 目录安装，将整个文件夹复制到 Skills 目录：
+
+```text
+~/.codex/skills/hunter-keyword-learning/
+```
+
+重新加载 Codex 后，可以显式使用 `$hunter-keyword-learning`；配置也允许 Codex 在相关学习请求中自动选择本 Skill。
 
 ## 使用示例
 
 ```text
-用 $keyword-learning 带我入门量子计算，我的目标是能看懂大众科普文章。
+用 $hunter-keyword-learning 带我入门量子计算，我的目标是能看懂大众科普文章。
 ```
 
 也可以直接提出：

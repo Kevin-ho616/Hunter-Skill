@@ -15,12 +15,12 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "Kevin-ho616/Hunter-Skill"
 BRANCH = "main"
-DIRECTORY = "keyword-learning"
-NAME = "keyword-learning"
+DIRECTORY = "hunter-lyric-writing"
+NAME = "hunter-lyric-writing"
 PRIVATE = False
 STATE = ".github-sync-base"
 SCRIPT = "scripts/sync_github.py"
-REQUIRED = {"SKILL.md", SCRIPT, "README.md", "agents/openai.yaml"}
+REQUIRED = {"SKILL.md", SCRIPT, "agents/openai.yaml"}
 
 
 def api(path):
