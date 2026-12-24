@@ -18,7 +18,6 @@ npx -y skills@latest add Kevin-ho616/Hunter-Skill --skill hunter-font-design -g 
 - [猎人字体设计 · Hunter Font Design](hunter-font-design/README.md)：确认需求与风格后，先出 A/B/C 参考图选样，再做设计规则、网格控制字、全字符光学审校、工程验收、字体封装、离线试排与技术字样册；宣传海报按需制作。
 - [猎人分镜提示词 · Hunter Storyboard](hunter-storyboard/README.md)：面向长时长多镜头音画同步 AI 视频（15s–60s）的高密度逐秒分镜提示词技能，支持多模态 `@` 参考锁定与纯文生零参考双模式，覆盖 8 大题材剧本库、4 套 45 秒标杆示例，并内置零依赖 Python 时间轴与语速校验脚本。
 - [喵掌勺 · miao-zhang-shao](miao-zhang-shao/SKILL.md)：黑白英短猫美食喜剧，从菜品策划、LibTV 视频制作到品牌封面。
-- [品牌 VI 手册 · brand-vi-manual](brand-vi-manual/SKILL.md)：将定稿 Logo 与品牌简报扩展为 16:9 PPTX 商业 VI 手册，涵盖基础规范、应用设计与场景 Mockup。
 - [歌词写作 · lyric-writing](lyric-writing/SKILL.md) 支持中文原创歌词创作、修改、评析和教学，覆盖段落结构、押韵与可唱性。
 - [关键词学习 · keyword-learning](keyword-learning/README.md) 用关键词图谱建立领域认知，通过练习和迁移测试检验理解。附带生成 Markdown 学习工作区的 Python 脚本。
 
@@ -41,10 +40,6 @@ npx -y skills@latest add Kevin-ho616/Hunter-Skill --skill hunter-font-design -g 
 ### 产品手册分层排版
 
 `product-manual-layout` 已更名为 [hunter-product-manual-layout](https://github.com/Kevin-ho616/LUSTER-Skills/tree/main/hunter-product-manual-layout)。请从新目录安装一次，之后每次调用会检查更新。
-
-### 品牌 VI 手册
-
-需要已定稿 Logo、品牌简报及可用的 Presentations Skill；需要生成场景或 Mockup 时，还需 imagegen Skill 和图像工具。默认交付本地 16:9 PPTX，具体要求见 Skill 原文。
 
 ### 猎人字体设计
 
