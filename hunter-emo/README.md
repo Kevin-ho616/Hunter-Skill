@@ -17,10 +17,10 @@ npx -y skills@latest add Kevin-ho616/Hunter-Skill --skill hunter-emo -g -y
 1. **定 IP（双入口）**：既可直接丢入已有角色图作为锚点，也可从零串行生成 3 套差异化 IP 概念并用 `board` 输出同屏对比板，按需迭代至锁定主形象。
 2. **定文案与动作分镜**：严控 2–4 字微信高清标准，规划 8 / 16 / 24 / 25 格不重复喜剧动作，确认文字后再开画。
 3. **高清分批出图 + 神经网络精抠 + 零错字花字**：按 2×2 四宫格纯白无字分批出图（确保单格 ≥ 512px 且彻底杜绝 AI 错别字），经 macOS Apple Vision 神经网络逐格精抠毛绒/发丝透明通道并保护浮动彩效，一次性导出**无分割线纯白底整图 PNG、真透明底整图 PNG**与全套 600px / 240px 独立透明单图。
-4. **三引擎分级动图制作（`animate --mode auto`）**：
-   - **🥇 `sprite`（真逐帧精灵图，推荐默认）**：基于单图生成 3×3 / 4×4 连续动作序列帧，自动切帧、逐帧抠图、质心防抖对齐并叠花字，实现真眨眼、真张嘴、真挥手。
+4. **真逐帧优先动图制作（`animate --mode auto`）**：
+   - **🥇 `sprite`（真逐帧精灵图，商业级默认必选）**：基于单图生成 3×3 / 4×4 连续动作序列帧，自动切帧、逐帧抠图、质心防抖对齐并叠花字，实现真眨眼、真张嘴、真挥手。
    - **🥈 `video`（图生视频抽帧）**：接入 I2V 短片自动抽帧、往返无缝闭环并逐帧抠图。
-   - **🥉 `fast`（2.5D 弹性形变 + 25 种语义特效）**：零额外生图成本、30 秒极速生成预览小样或兜底动图。
+   - **⚠️ `fast`（2.5D 弹性形变草稿，仅限显式预览）**：`--mode auto` **严禁静默回退**到 `fast`（缺少真逐帧或视频素材时直接报错列出缺失编号）；仅当用户明确要求单图弹性草稿预览时可显式传入 `--mode fast --allow-warp-draft`，且正式 `check` 默认拦截 `fast` 草稿。
    - 全部通过 `ffmpeg` 双通道透明调色板编码为 **240×240 ≤500KB 微信合规无白边透明 GIF**（并可选输出 480px 高清 GIF / 真彩 APNG 与深浅色交互预览画廊）。
 5. **微信上架全套材料包与硬校验**：自动精抠裁切 5 项上架配套视觉（`详情页横幅.png` 750×400、`封面图.png` 240×240 透明、`聊天面板图标.png` 50×50 大头透明、`赞赏引导图.png` 750×560、`赞赏致谢图.png` 750×750），生成 `submit/` 投稿目录、`上架文案.md`、`预览.html` 与打包 `.zip`，并通过 `hunter_emo.py check` 全项规格门禁（0 FAIL）。
 
@@ -46,8 +46,10 @@ python3 scripts/hunter_emo.py slice-and-matte ./MyStickerPack
 # 4. 合成纯白底/透明底整图 PNG 与独立单图
 python3 scripts/hunter_emo.py build-sheet ./MyStickerPack
 
-# 5. 三引擎动图批量导出（auto / sprite / video / fast）
+# 5. 真逐帧动图批量导出（auto 仅自动匹配 video / sprite，缺素材报错不回退 fast）
 python3 scripts/hunter_emo.py animate ./MyStickerPack --mode auto --format gif
+# 仅在明确需要单图弹性形变草稿预览时显式开启：
+# python3 scripts/hunter_emo.py animate ./MyStickerPack --mode fast --allow-warp-draft --format gif
 
 # 6. 生成微信上架 5 项配套素材、submit/、上架文案.md 与 ZIP
 python3 scripts/hunter_emo.py build-launch-kit ./MyStickerPack

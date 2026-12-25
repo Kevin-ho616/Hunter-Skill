@@ -8,7 +8,8 @@ Subcommands:
   slice-and-matte   Slice 2x2 / 1x1 raw sheets + neural transparent matting + particle rescue
   build-sheet       Composite zero-typo unified sticker captions -> white/transparent master PNGs & singles
   animate           Build WeChat-compliant 240px transparent GIFs (<=500KB) + 480px GIFs/APNGs
-                    supporting 3 engines: sprite (true frame-by-frame), video (I2V clip), fast (2.5D warp), or auto
+                    using true frame-by-frame engines: sprite (3x3/4x4 sheet) or video (I2V clip);
+                    auto never falls back silently to fast warp (fast requires --allow-warp-draft)
   build-launch-kit  Matte & crop 5 WeChat Store assets + assemble submit/, 上架文案.md, 预览.html, ZIP
   check             Strict WeChat Sticker Open Platform compliance gate (0 FAIL required)
 """
@@ -966,6 +967,29 @@ def cmd_animate(args):
     cell = 480
     y_grid, x_grid = np.mgrid[0:cell, 0:cell].astype(np.float32)
     qa_gifs = []
+    engine_map = {}
+
+    if args.mode == "fast":
+        if not getattr(args, "allow_warp_draft", False):
+            sys.exit(
+                "拒绝静默启用单图拉扯（fast）模式！正式动态表情必须使用真逐帧精灵图（--mode sprite）或图生视频抽帧（--mode video）。\n"
+                "仅当用户主动、明确要求单图弹性形变草稿预览时，才可显式传入：--mode fast --allow-warp-draft"
+            )
+        print("[草稿预览模式] 已显式启用 fast 单图 2.5D 弹性形变（非真逐帧动画，正式上架请改用 sprite / video）。")
+    elif args.mode == "auto":
+        missing_true_anim = []
+        for s in proj["stickers"]:
+            sid = int(s["id"])
+            vf = next((video_dir / f"{sid:02d}{ext}" for ext in (".mp4", ".mov", ".webm") if (video_dir / f"{sid:02d}{ext}").exists()), None)
+            sf = next((sprite_dir / f"{sid:02d}{ext}" for ext in (".png", ".jpg", ".webp") if (sprite_dir / f"{sid:02d}{ext}").exists()), None)
+            if not vf and not sf:
+                missing_true_anim.append(f"{sid:02d}({s['word']})")
+        if missing_true_anim:
+            sys.exit(
+                "auto 模式严禁静默回退到单图拉扯（fast）！以下表情缺少真逐帧精灵图（05_Animated_Stickers/sprite_sheets/XX.png|jpg）"
+                f"或图生视频素材（05_Animated_Stickers/video_clips/XX.mp4）：\n  {', '.join(missing_true_anim)}\n"
+                "请先补齐真逐帧精灵图或视频素材再运行 animate；仅当用户明确要求单图弹性草稿预览时，才可显式传入 --mode fast --allow-warp-draft。"
+            )
 
     for s in proj["stickers"]:
         sid = int(s["id"])
@@ -977,15 +1001,16 @@ def cmd_animate(args):
 
         cap_base = render_caption_rgba(cap_text, rgb, tilt, font_path, font_idx, target_w=420, base_font_3=60, base_font_4=54) if cap_text else None
 
-        # Choose engine: video > sprite > fast under auto mode
+        # Choose engine: auto only picks true animation engines (video > sprite), NEVER falls back to fast
         vid_file = next((video_dir / f"{sid:02d}{ext}" for ext in (".mp4", ".mov", ".webm") if (video_dir / f"{sid:02d}{ext}").exists()), None)
         spr_file = next((sprite_dir / f"{sid:02d}{ext}" for ext in (".png", ".jpg", ".webp") if (sprite_dir / f"{sid:02d}{ext}").exists()), None)
 
         mode = args.mode
         if mode == "auto":
-            chosen = "video" if vid_file else ("sprite" if spr_file else "fast")
+            chosen = "video" if vid_file else "sprite"
         else:
             chosen = mode
+        engine_map[f"{sid:02d}"] = chosen
 
         frames_480 = []
         if chosen == "video":
@@ -1052,6 +1077,12 @@ def cmd_animate(args):
         if args.format in ("apng", "both"):
             ap = out_apng / f"{sid:02d}_{word}.png"
             save_apng(frames_480, ap, fps=eff_fps)
+
+    manifest_path = anim_root / "animation_manifest.json"
+    manifest_path.write_text(
+        json.dumps({"mode": args.mode, "stickers": engine_map}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
 
     # Decode actual 240px GIFs onto WeChat Dark (#191919) & Light (#FFFFFF) QA filmstrips
     if qa_gifs:
@@ -1304,11 +1335,21 @@ def cmd_check(args):
     for dup in {w for w in words if words.count(w) > 1}:
         F(f"含义词重复：{dup}")
 
+    manifest_engines = {}
+    manifest_path = p / "05_Animated_Stickers" / "animation_manifest.json"
+    if manifest_path.exists():
+        try:
+            manifest_engines = (json.loads(manifest_path.read_text(encoding="utf-8")).get("stickers") or {})
+        except Exception:
+            manifest_engines = {}
+
     hashes = []
     for i, sid in enumerate(submit_ids, 1):
         word = by_id[sid]["word"]
         gp = sub / "表情图" / f"{i:02d}.gif"
         tag = f"{i:02d} {word}"
+        if manifest_engines.get(f"{sid:02d}") == "fast" and not getattr(args, "allow_warp_draft", False):
+            F(f"{tag} 使用了 fast 单图拉扯草稿而非真逐帧/视频动画（正式上架请改用 sprite/video；如用户明确同意草稿校验请传 --allow-warp-draft）")
         if not gp.exists():
             F(f"{tag} 缺失 GIF：{gp}")
             continue
@@ -1409,18 +1450,20 @@ def main():
     p_sh.add_argument("project_dir")
     p_sh.set_defaults(fn=cmd_build_sheet)
 
-    p_an = sp.add_parser("animate", help="单图转动图（支持 sprite/video/fast/auto 三引擎）")
+    p_an = sp.add_parser("animate", help="单图转真逐帧动图（auto 仅匹配 video/sprite 不回退 fast；fast 需显式加 --allow-warp-draft）")
     p_an.add_argument("project_dir")
     p_an.add_argument("--mode", choices=["auto", "sprite", "video", "fast"], default="auto")
     p_an.add_argument("--format", choices=["gif", "apng", "both"], default="gif")
+    p_an.add_argument("--allow-warp-draft", action="store_true", help="显式确认仅生成单图 2.5D 弹性形变草稿预览（配合 --mode fast 使用）")
     p_an.set_defaults(fn=cmd_animate)
 
     p_lk = sp.add_parser("build-launch-kit", help="精抠裁切 5 项微信上架配套素材并打包 submit/ 与 ZIP")
     p_lk.add_argument("project_dir")
     p_lk.set_defaults(fn=cmd_build_launch_kit)
 
-    p_ck = sp.add_parser("check", help="按微信表情开放平台规格执行全项校验")
+    p_ck = sp.add_parser("check", help="按微信表情开放平台规格执行全项校验（默认拦截 fast 单图拉扯草稿）")
     p_ck.add_argument("project_dir")
+    p_ck.add_argument("--allow-warp-draft", action="store_true", help="显式放行 fast 单图弹性草稿（仅草稿校验使用）")
     p_ck.set_defaults(fn=cmd_check)
 
     args = ap.parse_args()
